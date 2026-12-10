@@ -15,12 +15,15 @@ export const PHOTOS = {
   roleIsa: { id: '1553775282-20af80779df7', alt: 'Headset resting beside a laptop', credit: 'Petr Macháček' },
   roleEa: { id: '1683921055230-c3ba01e70131', alt: 'Tidy desk with a laptop and a notepad', credit: 'Fiona Murray-deGraaff' },
   roleSocial: { id: '1774291757950-c2cb55f3fdb8', alt: 'Smartphone mounted on a gimbal for filming', credit: 'Gavin Phillips' },
+  // C2C hero (TJ request 2026-12-10). Stock model, not presented as a client.
+  realtorTour: { id: '1782332315734-5b3dee9e3e16', alt: 'Real estate agent holding a folder outside a modern house, ready for a home tour', credit: 'Fotografías inmobiliarias', crop: 'faces,center' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
 
 export function photoUrl(key: PhotoKey, w: number, h?: number) {
   const p = PHOTOS[key];
-  const crop = h ? `&h=${h}&fit=crop` : '';
+  const focus = 'crop' in p ? `&crop=${p.crop}` : '';
+  const crop = h ? `&h=${h}&fit=crop${focus}` : '';
   return `https://images.unsplash.com/photo-${p.id}?auto=format&q=72&w=${w}${crop}`;
 }
