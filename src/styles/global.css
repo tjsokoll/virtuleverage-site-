@@ -618,3 +618,13 @@ a.path-card h2{color:var(--text)}
 .vert-strip li{display:flex;align-items:center;gap:8px;font-size:15px}
 .vert-strip li svg{width:18px;height:18px;color:var(--blue)}
 .vert-strip .more{font-weight:600;color:var(--blue);text-decoration:none;font-size:14px}
+
+/* Role page: light C2C cross link under FAQ */
+.cross-link{max-width:720px;margin:48px auto 0;padding-top:28px;border-top:1px solid var(--line);text-align:center;font-size:15px;color:var(--muted)}
+.cross-link strong{color:var(--navy);font-weight:600}
+.cross-link a{font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap}
+
+/* Mobile hero chat card: undo the desktop overlap offset */
+@media (max-width:900px){
+  .hero-media .chat{position:relative;left:auto;bottom:auto;width:auto;max-width:420px;margin:-64px 16px 0}
+}

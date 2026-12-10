@@ -15,7 +15,7 @@ const path = Astro.url.pathname;
           <li><a class="nl" href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn-dark btn-sm hdr-cta" href={cta.href} target="_blank" rel="noopener" data-cta="header">{cta.short ? (<><span class="lbl-long">{cta.label}</span><span class="lbl-short" aria-hidden="true">{cta.short}</span></>) : cta.label}</a>
+      <a class="btn btn-dark btn-sm hdr-cta" href={cta.href} target="_blank" rel="noopener" data-cta="header" aria-label={`${cta.label} (opens in a new tab)`}>{cta.short ? (<><span class="lbl-long">{cta.label}</span><span class="lbl-short" aria-hidden="true">{cta.short}</span></>) : cta.label}</a>
       <button class="menu-btn" type="button" aria-controls="nav-list" aria-expanded="false" aria-label="Open menu"><Icon name="menu" /></button>
     </nav>
   </div>

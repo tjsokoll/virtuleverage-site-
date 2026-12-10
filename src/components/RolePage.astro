@@ -123,11 +123,11 @@ const schema = [
   <div class="wrap">
     <div class="blue-banner">
       <div>
-        <h3>{p.pairTitle}</h3>
+        <h3>Ready for your {p.name.toLowerCase()}?</h3>
       </div>
       <div>
-        <p>{p.pairBody}</p>
-        <a class="btn btn-lime" href="/comment-to-client/" style="margin-top:18px">See Comment to Client</a>
+        <p>Book a strategy call. We map the role, find candidates who fit your systems, and handle the hiring. Free replacement if it’s not a fit.</p>
+        <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener" data-cta="role-mid" style="margin-top:18px">Book a Strategy Call</a>
       </div>
     </div>
   </div>
@@ -139,6 +139,7 @@ const schema = [
     <div class="faq-list">
       {faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
     </div>
+    <p class="cross-link"><strong>{p.pairTitle}</strong> {p.pairBody} <a href="/comment-to-client/">See Comment to Client →</a></p>
   </div>
 </section>
 
