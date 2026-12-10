@@ -47,7 +47,7 @@ const schema = [
 ];
 ---
 <Base title={p.metaTitle} description={p.metaDescription} schema={schema}
-  headerCta={{ href: LINKS.discoveryCall, label: 'Talk to Our Team' }}>
+  >
 
 <section class="hero hero-narrow">
   <div class="wrap">
@@ -56,7 +56,7 @@ const schema = [
     <h1>{p.h1} <span class="accent">{p.h1Accent}</span></h1>
     <p class="hero-lede">{p.lede}</p>
     <div class="hero-actions">
-      <a class="btn btn-lime" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
+      <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
       <a class="btn btn-outline" href={LINKS.getStarted} target="_blank" rel="noopener">Find Your Fit</a>
     </div>
   </div>
@@ -127,7 +127,7 @@ const schema = [
     <h2>{p.finalTitle ?? `Put ${/^[aeiou]/i.test(p.name) ? "an" : "a"} ${p.name.toLowerCase()} on your team.`}</h2>
     <p class="lede">{p.finalLede ?? 'Book a discovery call. We map the role and start the search.'}</p>
     <div class="final-actions">
-      <a class="btn btn-dark" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
+      <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
       <a class="btn btn-ghost" href="/services/">See All Roles</a>
     </div>
   </div>

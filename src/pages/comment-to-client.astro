@@ -6,6 +6,8 @@ import { organization, breadcrumbs, faqPage, orgId } from '../schema';
 
 // Maria Mendez verified by TJ 2026-12-10. Set false to hide her block.
 const SHOW_MARIA = true;
+// The playbook offer shows only once PUBLIC_PLAYBOOK_FORM_ACTION points at a real email platform endpoint.
+const PLAYBOOK = Boolean(SITE.playbookFormAction);
 
 const faqs = [
   { q: 'What exactly is Comment to Client?', a: 'Comment to Client is a managed service from Virtuleverage. It pairs social media automations with a lead generation VA team. We reply to comments and DMs, capture contact details, organize leads in your CRM, and follow up when conversations stall.' },
@@ -16,8 +18,8 @@ const faqs = [
   { q: 'How much does it cost?', a: '$1,500 covers your first three months. After that, it is $499 a month. We walk through payment details on your strategy call.' },
   { q: 'Is there a minimum contract?', a: 'No. We recommend 90 days for the process to build momentum. Give us 30 days of notice if you decide to cancel.' },
   { q: 'Do you guarantee a certain number of leads or sales?', a: 'No. Results depend on your content, your audience, and lead activity. Comment to Client gives you a managed follow up process. It does not guarantee a set number of leads, appointments, or closings.' },
-  { q: 'What if I am not ready to book a call?', a: 'Start with our free playbook, Steal Our Automation: the Comment to DM playbook we run for agents. It covers the keywords, DM flow, and follow up approach we use with agents.' },
 ];
+if (PLAYBOOK) faqs.push({ q: 'What if I am not ready to book a call?', a: 'Start with our free playbook, Steal Our Automation: the Comment to DM playbook we run for agents. It covers the keywords, DM flow, and follow up approach we use with agents.' });
 
 const schema = [
   organization,
@@ -39,7 +41,7 @@ const schema = [
   breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Comment to Client', path: '/comment-to-client/' }]),
   faqPage(faqs),
 ];
-const call = LINKS.c2cCall;
+const call = LINKS.call;
 ---
 <Base
   title="Comment to Client | Turn Instagram comments into real estate clients"
@@ -129,7 +131,6 @@ const call = LINKS.c2cCall;
       <span class="pill">Real Results</span>
       <h2>What happens when social conversations have a process behind them?</h2>
     </div>
-    <!-- VERIFY: confirm all client figures before launch, including whether 102 is contacts captured or custom home search requests. -->
     <div class="client-row">
       <div class="stats">
         <div class="stat"><span class="si"><Icon name="chat" /></span><div class="num">236</div><div class="lbl">Conversations</div></div>
@@ -268,7 +269,7 @@ const call = LINKS.c2cCall;
       <h2>Ready to turn more comments into clients?</h2>
       <p>You already put in the work to create content and earn attention. Let’s talk about how Comment to Client follows through on those conversations, so you don’t have to manage every DM.</p>
     </div>
-    <div class="fit-grid">
+    <div class={PLAYBOOK ? 'fit-grid' : 'fit-grid single'}>
       <div class="fit call">
         <div class="fit-h"><span class="c"><Icon name="calcheck" /></span><h3>Book a strategy call</h3></div>
         <p>On your strategy call, we cover:</p>
@@ -279,12 +280,13 @@ const call = LINKS.c2cCall;
         </ul>
         <a class="btn btn-dark" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
       </div>
+      {PLAYBOOK && (
       <div class="fit book" id="playbook">
         <div class="fit-h"><span class="c"><Icon name="book" /></span><h3>Not ready for a call yet?</h3></div>
         <p class="pb-title">Start with our free playbook. Steal Our Automation: the Comment to DM playbook we run for agents.</p>
         <p>Learn the keywords, DM flow, and follow up approach we use for agents.</p>
-        <!-- PLAYBOOK_FORM: set PUBLIC_PLAYBOOK_FORM_ACTION to the email platform endpoint. Until then, the form says signup opens soon. -->
-        <form id="playbook-form" action={SITE.playbookFormAction || undefined} method="post" novalidate data-live={SITE.playbookFormAction ? '1' : '0'}>
+        <!-- PLAYBOOK_FORM: set PUBLIC_PLAYBOOK_FORM_ACTION to the email platform endpoint. Until then, this card, its FAQ, and its final CTA button stay hidden. -->
+        <form id="playbook-form" action={SITE.playbookFormAction || undefined} method="post" novalidate>
           <label for="pb-name">Name</label>
           <input id="pb-name" name="name" type="text" autocomplete="name" required />
           <label for="pb-email">Email</label>
@@ -293,6 +295,7 @@ const call = LINKS.c2cCall;
           <p class="form-msg" id="pb-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
+      )}
     </div>
   </div>
 </section>
@@ -319,7 +322,7 @@ const call = LINKS.c2cCall;
     <p class="lede">You create the content. Comment to Client handles the conversations that come after.</p>
     <div class="final-actions">
       <a class="btn btn-dark" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
-      <a class="btn btn-ghost" href="#playbook">Get the Free Playbook</a>
+      {PLAYBOOK ? <a class="btn btn-ghost" href="#playbook">Get the Free Playbook</a> : <a class="btn btn-ghost" href="#how-it-works">See How It Works</a>}
     </div>
     <p class="fine">Consistent follow up. Organized leads. More chances to win clients.</p>
   </div>
@@ -352,10 +355,6 @@ const call = LINKS.c2cCall;
     const msg = document.getElementById('pb-msg')!;
     if (!name.value.trim()) { msg.textContent = 'Enter your name to get the playbook.'; name.focus(); return; }
     if (!email.value.trim() || !email.validity.valid) { msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
-    if (form.dataset.live !== '1') {
-      msg.textContent = 'Playbook signup opens soon. Book a strategy call in the meantime.';
-      return;
-    }
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
       if (!res.ok) throw new Error(String(res.status));

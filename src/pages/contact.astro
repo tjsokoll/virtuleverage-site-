@@ -25,22 +25,21 @@ const schema = [
 
     <div class="contact-grid">
       <div class="card">
-        <div class="ico"><Icon name="chatcheck" /></div>
-        <h3>Comment to Client</h3>
-        <p>See how we turn your comments into clients. We review your process and CRM.</p>
-        <a class="btn btn-lime btn-sm" href={LINKS.c2cCall} target="_blank" rel="noopener">Book a Strategy Call</a>
-      </div>
-      <div class="card">
-        <div class="ico"><Icon name="users" /></div>
-        <h3>Virtual assistants</h3>
-        <p>Talk through the role you need. We map it and start the search.</p>
-        <a class="btn btn-dark btn-sm" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
+        <div class="ico"><Icon name="calcheck" /></div>
+        <h3>Book a strategy call</h3>
+        <p>Comment to Client or a dedicated VA. We review your process and map the fit.</p>
+        <a class="btn btn-lime btn-sm" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
       </div>
       <div class="card">
         <div class="ico"><Icon name="chat" /></div>
         <h3>Reach us directly</h3>
         <p>Email: <a class="plain" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
         <p style="margin-top:6px">Phone: <a class="plain" href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
+      </div>
+      <div class="card">
+        <div class="ico"><Icon name="search" /></div>
+        <h3>Not sure what you need?</h3>
+        <p>Answer a few quick questions. We point you to the right fit.</p>
         <a class="btn btn-outline btn-sm" href={LINKS.getStarted} target="_blank" rel="noopener">Take the Quick Assessment</a>
       </div>
     </div>

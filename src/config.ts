@@ -1,4 +1,7 @@
 // Single source of truth for links and IDs used across the site.
+export const CTA_LABEL = 'Book a Strategy Call';
+export const CTA_SHORT = 'Book a Call';
+
 export const SITE = {
   name: 'Virtuleverage',
   url: 'https://virtuleverage.com',
@@ -10,8 +13,8 @@ export const SITE = {
 };
 
 export const LINKS = {
-  c2cCall: 'https://calendly.com/nica-virtuleverage/demo-comment-to-client',
-  discoveryCall: 'https://calendly.com/nica-virtuleverage/connect',
+  // One booking link for every CTA. Calendly handles routing (add a "what do you need help with" question there).
+  call: 'https://calendly.com/nica-virtuleverage/demo-comment-to-client',
   getStarted: 'https://kl1tk8iluo9.typeform.com/to/uP6HflDt',
 };
 

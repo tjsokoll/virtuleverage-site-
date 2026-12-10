@@ -24,7 +24,7 @@ redirects.push(
 // Vanity links. 302 so the destination tool can change later.
 redirects.push(
   { source: '/start/', destination: 'https://kl1tk8iluo9.typeform.com/to/uP6HflDt', permanent: false },
-  { source: '/book/', destination: 'https://calendly.com/nica-virtuleverage/connect', permanent: false },
+  { source: '/book/', destination: 'https://calendly.com/nica-virtuleverage/demo-comment-to-client', permanent: false },
 );
 
 const config = {
