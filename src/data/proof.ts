@@ -1,7 +1,7 @@
 // Confirmed real by TJ 2026-12-10. Source: old virtuleverage.com/services/ page.
 export const vaStats = [
-  { num: '5+', lbl: 'Years connecting VAs and clients' },
-  { num: '2+', lbl: 'Years average VA and client relationship' },
+  { num: '17+', lbl: 'Years connecting VAs and clients' },
+  { num: '2.4+', lbl: 'Years average VA and client relationship' },
   { num: '95%', lbl: 'Client retention year over year' },
   { num: '30%', lbl: 'Productivity increase reported by clients' },
 ];
