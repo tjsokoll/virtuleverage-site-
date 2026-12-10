@@ -12,7 +12,7 @@ export const PHOTOS = {
   chaise: { id: '1564078516393-cf04bd966897', alt: 'Gray chaise beside a tall window', credit: 'Roberto Nickson' },
   // Role cards: images of the work itself. People shown are stock models, never presented as clients or staff.
   roleTc: { id: '1450101499163-c8848c66ca85', alt: 'Hand signing paperwork at a desk', credit: 'Scott Graham' },
-  roleIsa: { id: '1712159018726-4564d92f3ec2', alt: 'Person on a headset working at a computer', credit: 'Vagaro' },
+  roleIsa: { id: '1553775282-20af80779df7', alt: 'Headset resting beside a laptop', credit: 'Petr Macháček' },
   roleEa: { id: '1683921055230-c3ba01e70131', alt: 'Tidy desk with a laptop and a notepad', credit: 'Fiona Murray-deGraaff' },
   roleSocial: { id: '1774291757950-c2cb55f3fdb8', alt: 'Smartphone mounted on a gimbal for filming', credit: 'Gavin Phillips' },
 } as const;
