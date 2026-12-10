@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS, SITE } from '../config';
@@ -7,10 +8,10 @@ import { includes, steps, placementFaqs } from '../data/placement';
 import Proof from '../components/Proof.astro';
 
 const roles = [
-  { href: '/transaction-coordinator/', title: 'Transaction Coordinator', icon: 'doc', body: 'Contract to close. Escrow, documents, deadlines, and every party kept on track.' },
-  { href: '/inside-sales-agent/', title: 'Inside Sales Agent', icon: 'bolt', body: 'Prospecting calls, lead follow up, and appointment setting. Daily numbers in your inbox.' },
-  { href: '/executive-assistant/', title: 'Executive Assistant', icon: 'calcheck', body: 'Calendar, inbox, CRM, and listings. Admin support up to full operations.' },
-  { href: '/social-media-management/', title: 'Social Media Management', icon: 'sparkle', body: 'Content calendar, daily posting, and engagement. Weekly reports.' },
+  { href: '/transaction-coordinator/', photo: 'lounge', title: 'Transaction Coordinator', icon: 'doc', body: 'Contract to close. Escrow, documents, deadlines, and every party kept on track.' },
+  { href: '/inside-sales-agent/', photo: 'facade', title: 'Inside Sales Agent', icon: 'bolt', body: 'Prospecting calls, lead follow up, and appointment setting. Daily numbers in your inbox.' },
+  { href: '/executive-assistant/', photo: 'neutral', title: 'Executive Assistant', icon: 'calcheck', body: 'Calendar, inbox, CRM, and listings. Admin support up to full operations.' },
+  { href: '/social-media-management/', photo: 'marble', title: 'Social Media Management', icon: 'sparkle', body: 'Content calendar, daily posting, and engagement. Weekly reports.' },
 ];
 
 const faqs = [
@@ -56,10 +57,13 @@ const schema = [
 <section class="alt">
   <div class="wrap-wide" style="max-width:1048px">
     <a class="role feature" href="/comment-to-client/">
+      <Photo name="livingWindow" ratio={4/3} decorative />
+      <div class="role-body">
       <span class="pill">Start here</span>
       <h2>Comment to Client</h2>
       <p>We turn your Instagram and Facebook comments into leads in your CRM. Automations reply instantly. Our team follows up. $1,500 covers your first three months, then $499 a month.</p>
       <span class="more">See how it works →</span>
+      </div>
     </a>
     <div class="head" style="margin-top:72px">
       <span class="pill">Dedicated VAs</span>
@@ -68,7 +72,7 @@ const schema = [
     </div>
     <div class="roles roles-2">
       {roles.map((r) => (
-        <a class="role" href={r.href}><div class="ico"><Icon name={r.icon as any} /></div><h3>{r.title}</h3><p>{r.body}</p><span class="more">Learn more →</span></a>
+        <a class="role" href={r.href}><Photo name={r.photo as any} ratio={16/9} sizes="(max-width:640px) 100vw, 50vw" decorative /><div class="role-body"><h3>{r.title}</h3><p>{r.body}</p><span class="more">Learn more →</span></div></a>
       ))}
     </div>
     <p class="center-cta sub">Need a recruiting assistant or another role? <a href={LINKS.call} target="_blank" rel="noopener">Tell us on a call.</a></p>
@@ -99,6 +103,7 @@ const schema = [
 </section>
 
 <section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
   <div class="wrap">
     <h2>Not sure which role you need?</h2>
     <p class="lede">Take the quick assessment, or talk it through with our team.</p>

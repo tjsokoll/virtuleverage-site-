@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS } from '../config';
@@ -39,8 +40,8 @@ const schema = [
       <h2>Two ways to build leverage.</h2>
     </div>
     <div class="grid-2">
-      <a class="role" href="/comment-to-client/"><div class="ico"><Icon name="chatcheck" /></div><h3>Comment to Client</h3><p>Automations and a lead generation team turn your Instagram and Facebook comments into contacts in your CRM. Then we follow up.</p><span class="more">See Comment to Client →</span></a>
-      <a class="role" href="/services/"><div class="ico"><Icon name="users" /></div><h3>Dedicated virtual assistants</h3><p>Full time TCs, ISAs, executive assistants, and social media support. Vetted, trained on your systems, and managed by us.</p><span class="more">See all roles →</span></a>
+      <a class="role" href="/comment-to-client/"><Photo name="fireplace" ratio={16/9} decorative /><div class="role-body"><h3>Comment to Client</h3><p>Automations and a lead generation team turn your Instagram and Facebook comments into contacts in your CRM. Then we follow up.</p><span class="more">See Comment to Client →</span></div></a>
+      <a class="role" href="/services/"><Photo name="neutral" ratio={16/9} decorative /><div class="role-body"><h3>Dedicated virtual assistants</h3><p>Full time TCs, ISAs, executive assistants, and social media support. Vetted, trained on your systems, and managed by us.</p><span class="more">See all roles →</span></div></a>
     </div>
   </div>
 </section>
@@ -69,6 +70,7 @@ const schema = [
 </section>
 
 <section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
   <div class="wrap">
     <h2>Let’s find your leverage.</h2>
     <div class="final-actions">

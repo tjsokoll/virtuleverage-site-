@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS, SITE } from '../config';
@@ -65,17 +66,20 @@ const call = LINKS.call;
       <p class="hero-for">For real estate agents ready to turn social media engagement into real conversations and potential clients.</p>
     </div>
 
+    <div class="hero-media">
+      <Photo name="fireplace" ratio={4/5} eager />
     <div class="chat" role="img" aria-label="Example: a lead comments on a home tour, gets an instant DM with property links, and the Virtuleverage team follows up and adds them to the CRM.">
-      <div class="chat-top">Virtuleverage Automation</div>
-      <div class="chat-body">
-        <p class="chat-label">Lead commented on your post</p>
-        <div class="lead"><span class="av">JC</span><span class="b-in">“Love this one! 😍”</span></div>
-        <p class="chat-label r">Automated DM, instant</p>
-        <div class="b-out">Hi! 👋 Thank you for commenting on the 141 Hawthorne home tour. Here’s the link to that property:</div>
-        <div class="quick"><span>View Home Details</span><span>👉 See More Like This</span><span>Schedule 🏠 Tour</span></div>
-        <div class="team-note">
-          <span class="tn-ico"><Icon name="users" /></span>
-          <div><strong>Virtuleverage team, the next day</strong><span>No reply yet, so we followed up, captured JC’s email, and added them to your CRM for a custom home search.</span></div>
+        <div class="chat-top">Virtuleverage Automation</div>
+        <div class="chat-body">
+          <p class="chat-label">Lead commented on your post</p>
+          <div class="lead"><span class="av">JC</span><span class="b-in">“Love this one! 😍”</span></div>
+          <p class="chat-label r">Automated DM, instant</p>
+          <div class="b-out">Hi! 👋 Thank you for commenting on the 141 Hawthorne home tour. Here’s the link to that property:</div>
+          <div class="quick"><span>View Home Details</span><span>👉 See More Like This</span><span>Schedule 🏠 Tour</span></div>
+          <div class="team-note">
+            <span class="tn-ico"><Icon name="users" /></span>
+            <div><strong>Virtuleverage team, the next day</strong><span>No reply yet, so we followed up, captured JC’s email, and added them to your CRM for a custom home search.</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -317,6 +321,7 @@ const call = LINKS.call;
 
 <!-- FINAL CTA -->
 <section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
   <div class="wrap">
     <h2>Turn your social media attention into an organized lead process.</h2>
     <p class="lede">You create the content. Comment to Client handles the conversations that come after.</p>

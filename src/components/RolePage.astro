@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { LINKS, SITE } from '../config';
@@ -24,6 +25,7 @@ interface Props {
   faqs?: { q: string; a: string }[];
   showIncludes?: boolean;
   proof?: ('lorico' | 'wang')[];
+  photo?: import('../data/photos').PhotoKey;
   finalTitle?: string;
   finalLede?: string;
 }
@@ -61,6 +63,10 @@ const schema = [
     </div>
   </div>
 </section>
+
+{p.photo && (
+  <section class="photo-band"><div class="wrap-wide"><Photo name={p.photo} ratio={21/8} sizes="100vw" eager /></div></section>
+)}
 
 <section class="alt">
   <div class="wrap">
@@ -123,6 +129,7 @@ const schema = [
 </section>
 
 <section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
   <div class="wrap">
     <h2>{p.finalTitle ?? `Put ${/^[aeiou]/i.test(p.name) ? "an" : "a"} ${p.name.toLowerCase()} on your team.`}</h2>
     <p class="lede">{p.finalLede ?? 'Book a discovery call. We map the role and start the search.'}</p>
