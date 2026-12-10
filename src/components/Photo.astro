@@ -3,11 +3,12 @@ import { PHOTOS, photoUrl, type PhotoKey } from '../data/photos';
 interface Props { name: PhotoKey; ratio?: number; sizes?: string; eager?: boolean; class?: string; decorative?: boolean }
 const { name, ratio = 4 / 5, sizes = '(max-width: 900px) 100vw, 50vw', eager = false, class: cls = '', decorative = false } = Astro.props;
 const widths = [480, 800, 1200, 1600];
-const srcset = widths.map((w) => `${photoUrl(name, w, Math.round(w / ratio))} ${w}w`).join(', ');
+const local = (PHOTOS[name] as any).local as string | undefined;
+const srcset = local ? `${local}-640.webp 640w, ${local}-1024.webp 1024w` : widths.map((w) => `${photoUrl(name, w, Math.round(w / ratio))} ${w}w`).join(', ');
 ---
 <div class:list={['photo-frame', cls]} style={`aspect-ratio:${ratio}`}>
   <img
-    src={photoUrl(name, 1200, Math.round(1200 / ratio))}
+    src={local ? `${local}-1024.jpg` : photoUrl(name, 1200, Math.round(1200 / ratio))}
     srcset={srcset}
     sizes={sizes}
     alt={decorative ? '' : PHOTOS[name].alt}

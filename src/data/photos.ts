@@ -15,8 +15,8 @@ export const PHOTOS = {
   roleIsa: { id: '1553775282-20af80779df7', alt: 'Headset resting beside a laptop', credit: 'Petr Macháček' },
   roleEa: { id: '1683921055230-c3ba01e70131', alt: 'Tidy desk with a laptop and a notepad', credit: 'Fiona Murray-deGraaff' },
   roleSocial: { id: '1774291757950-c2cb55f3fdb8', alt: 'Smartphone mounted on a gimbal for filming', credit: 'Gavin Phillips' },
-  // C2C hero (TJ request 2026-12-10). Stock model, not presented as a client.
-  realtorTour: { id: '1770199105692-9e52ff137cad', alt: 'Real estate agent in a suit holding keys and a clipboard', credit: 'Aleksandra Sapozhnikova', crop: 'faces,center' },
+  // C2C hero (TJ request 2026-12-10). AI generated in Figma, self hosted. Not a real person or client.
+  realtorTour: { id: '', local: '/images/realtor-home-tour', alt: 'Real estate agent outside a modern home, filming a home tour on a phone gimbal', credit: 'AI generated' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
