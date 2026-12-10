@@ -26,6 +26,7 @@ interface Props {
   showIncludes?: boolean;
   proof?: ('lorico' | 'wang')[];
   photo?: import('../data/photos').PhotoKey;
+  automation?: string[];
   finalTitle?: string;
   finalLede?: string;
 }
@@ -37,7 +38,7 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${SITE.url}${p.path}#service`,
-    name: `Virtual ${p.name} for real estate agents`,
+    name: `AI supported ${p.name} for real estate agents`,
     serviceType: p.name,
     provider: { '@id': orgId },
     areaServed: 'US',
@@ -86,6 +87,19 @@ const schema = [
     </div>
   </div>
 </section>
+
+{p.automation && (
+  <section class="model">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">AI supported</span>
+        <h2>Real people. AI speed. Nothing falls through.</h2>
+        <p>We automate what we can, so the routine work runs the same way every time. Your {p.name.toLowerCase()} spends more time with your leads and clients. Our team keeps improving the automations.</p>
+      </div>
+      <ul class="incl">{p.automation.map((a) => <li><Icon name="check" />{a}</li>)}</ul>
+    </div>
+  </section>
+)}
 
 <slot name="extra" />
 

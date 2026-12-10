@@ -7,8 +7,8 @@ import { organization, website, faqPage } from '../schema';
 import Proof from '../components/Proof.astro';
 
 const roles = [
-  { href: '/transaction-coordinator/', photo: 'lounge', title: 'Transaction Coordinator', body: 'Contract to close. We track every deadline, document, and party so nothing slips.' },
-  { href: '/inside-sales-agent/', photo: 'facade', title: 'Inside Sales Agent', body: 'Calls, lead screening, and appointment setting. Your pipeline gets worked every day.' },
+  { href: '/transaction-coordinator/', photo: 'lounge', title: 'Transaction Coordinator', body: 'Contract to close. Every deadline, document, and party kept on track.' },
+  { href: '/inside-sales-agent/', photo: 'facade', title: 'Inside Sales Agent', body: 'Calls, lead screening, and appointments. Your pipeline gets worked every day.' },
   { href: '/executive-assistant/', photo: 'neutral', title: 'Executive Assistant', body: 'Inbox, calendar, CRM, and admin. You get your week back.' },
   { href: '/social-media-management/', photo: 'marble', title: 'Social Media', body: 'Content, posting, and engagement. Your feed stays active while you sell.' },
 ];
@@ -17,24 +17,25 @@ const compare = [
   ['Time to hire', 'Days', 'Months'],
   ['Cost', 'A fraction of a local hire', 'Salary, taxes, benefits, office'],
   ['Vetting', 'Background checks, DISC assessment, skills test', 'On you'],
-  ['SOPs and training', 'Done for you', 'Built from scratch'],
+  ['Repeat work', 'Automated, so it runs the same way every time', 'Done by hand'],
   ['HR and admin', 'Handled', 'On you'],
   ['If it’s not a fit', 'Free replacement', 'Start over'],
 ];
 
 const faqs = [
+  { q: 'What does AI supported mean?', a: 'We automate what we can so the routine work gets done the same way every time. That frees your VA to spend more time with your leads and clients. Our team keeps improving the automations.' },
   { q: 'What is Comment to Client?', a: 'A managed service that turns Instagram and Facebook comments into leads. Automations reply instantly. Our team captures contact details, adds leads to your CRM, and follows up when conversations stall.' },
   { q: 'What does Comment to Client cost?', a: '$1,500 covers your first three months. After that, it is $499 a month. No minimum contract. Cancel with 30 days of notice.' },
-  { q: 'Do you place full time virtual assistants too?', a: 'Yes. We place dedicated transaction coordinators, inside sales agents, executive assistants, and social media managers. Most agents start with Comment to Client and add a VA when they are ready to scale.' },
-  { q: 'How do you vet virtual assistants?', a: 'Every candidate goes through background checks, a DISC personality assessment, an interview, and a skills test. Then we train them on your systems before day one.' },
+  { q: 'Which VA roles do you place?', a: 'Transaction coordinators, inside sales agents, executive assistants, and social media managers. Every VA is full time and dedicated to you.' },
+  { q: 'Where should I start?', a: 'Most agents start with Comment to Client to capture the leads they already earn. Then they add a VA to work those leads and handle the deals that follow.' },
   { q: 'What if my VA is not a good fit?', a: 'We replace them at no cost. A dedicated account manager supports you and your VA the whole way.' },
 ];
 
 const schema = [organization, website, faqPage(faqs)];
 ---
 <Base
-  title="Virtuleverage | Lead follow up and virtual assistants for real estate agents"
-  description="Virtuleverage turns your Instagram and Facebook comments into clients with Comment to Client. When you are ready to scale, we place dedicated TCs, ISAs, and assistants for real estate agents."
+  title="Virtuleverage | Comment to Client and AI Supported VAs for Real Estate Agents"
+  description="Real people. AI speed. Nothing falls through. Comment to Client turns your social comments into clients. AI supported VAs handle everything after the lead."
   ogImage="/og/default.png"
   schema={schema}
 >
@@ -43,31 +44,45 @@ const schema = [organization, website, faqPage(faqs)];
 <section class="hero">
   <div class="wrap-wide">
     <div>
-      <span class="pill soft">Built for real estate agents</span>
-      <h1>You post the tours. <span class="accent">We turn the comments into clients.</span></h1>
-      <p class="hero-lede">Virtuleverage answers your Instagram and Facebook leads, captures their contact details, and follows up until they book. When you are ready to scale, we place a dedicated assistant on your team.</p>
+      <span class="pill soft">For real estate agents</span>
+      <h1>Real people. AI speed. <span class="accent">Nothing falls through.</span></h1>
+      <p class="hero-lede">We automate the routine work so it gets done the same way every time. Our people spend their time where it counts: talking to your leads and clients.</p>
       <div class="hero-actions">
         <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
-        <a class="btn btn-outline" href="/comment-to-client/">See Comment to Client</a>
       </div>
     </div>
 
     <div class="hero-media">
       <Photo name="villa" ratio={4/5} eager />
-    <div class="chat" role="img" aria-label="Example: a lead comments on a home tour, gets an instant DM, and the Virtuleverage team follows up and adds them to the CRM.">
+      <div class="chat" role="img" aria-label="Example: a lead comments on a home tour, gets an instant DM, and the Virtuleverage team follows up and adds them to the CRM.">
         <div class="chat-top">Virtuleverage Automation</div>
         <div class="chat-body">
           <p class="chat-label">Lead commented on your post</p>
           <div class="lead"><span class="av">JC</span><span class="b-in">“Love this one! 😍”</span></div>
           <p class="chat-label r">Automated DM, instant</p>
           <div class="b-out">Hi! 👋 Thanks for commenting on the 141 Hawthorne home tour. Here’s the link to that property:</div>
-          <div class="quick"><span>View Home Details</span><span>👉 See More Like This</span><span>Schedule 🏠 Tour</span></div>
           <div class="team-note">
             <span class="tn-ico"><Icon name="users" /></span>
             <div><strong>Virtuleverage team, the next day</strong><span>No reply yet, so we followed up, captured JC’s email, and added them to your CRM.</span></div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+  <div class="wrap-wide paths-wrap">
+    <div class="paths">
+      <a class="path-card" href="/comment-to-client/">
+        <span class="path-k">Comment to Client</span>
+        <h2>Turn comments into clients</h2>
+        <p>We answer your Instagram and Facebook leads, capture their contact details, and follow up until they book.</p>
+        <span class="more">See Comment to Client →</span>
+      </a>
+      <a class="path-card" href="/services/">
+        <span class="path-k">AI supported VAs</span>
+        <h2>Add an assistant who never drops the ball</h2>
+        <p>A dedicated TC, ISA, or executive assistant. Trained on your systems. Backed by our automations.</p>
+        <span class="more">See VA Services →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -77,73 +92,125 @@ const schema = [organization, website, faqPage(faqs)];
   <div class="wrap">
     <div class="head">
       <span class="pill">The Problem</span>
-      <h2>Your business grows faster than your hours.</h2>
-      <p>Content brings attention. Deals bring paperwork. Something always gets dropped.</p>
+      <h2>Deals don’t die at the closing table. They die in follow up.</h2>
+      <p>You earn the attention. Then the reply comes late, the callback gets missed, or the paperwork slips.</p>
     </div>
     <div class="grid-3">
       <div class="card"><div class="ico"><Icon name="chatlines" /></div><h3>Leads sit in your DMs</h3><p>A buyer comments at 9pm. You see it two days later. They already called another agent.</p></div>
-      <div class="card"><div class="ico"><Icon name="clock" /></div><h3>Admin eats your week</h3><p>Contracts, deadlines, inbox, CRM. Every hour on admin is an hour you don’t sell.</p></div>
-      <div class="card"><div class="ico"><Icon name="userx" /></div><h3>Hiring is slow and risky</h3><p>Months to find someone. Weeks to train them. No guarantee they stay.</p></div>
+      <div class="card"><div class="ico"><Icon name="clock" /></div><h3>Follow up gets skipped</h3><p>Busy weeks break your routine. The lead who needed one more call never gets it.</p></div>
+      <div class="card"><div class="ico"><Icon name="doc" /></div><h3>Admin eats your week</h3><p>Contracts, deadlines, inbox, CRM. Every hour on admin is an hour you don’t sell.</p></div>
     </div>
   </div>
 </section>
 
-<!-- OFFER 1: C2C -->
-<section id="comment-to-client">
-  <div class="wrap-wide" style="max-width:1048px">
+<!-- TWO OFFERS -->
+<section id="offers">
+  <div class="wrap-wide" style="max-width:1240px">
     <div class="head">
-      <span class="pill">Start here</span>
-      <h2>Comment to Client</h2>
-      <p>Your fastest win. We turn the attention you already earn into booked conversations.</p>
+      <span class="pill">Two ways to follow through</span>
+      <h2>One for the lead. One for everything after.</h2>
+      <p>Comment to Client works the top of your funnel. Your AI supported VA handles everything after the lead.</p>
     </div>
-    <div class="split">
-      <div>
-        <h3>Every comment gets a reply. Every lead gets followed up.</h3>
-        <p class="lede">Automations answer in seconds. Real people follow up when a conversation stalls. Leads land in your CRM tagged and ready.</p>
-        <ul class="ticks">
-          <li><Icon name="check" />Instant DM replies on Instagram and Facebook</li>
-          <li><Icon name="check" />Contact capture and CRM setup, including Follow Up Boss</li>
-          <li><Icon name="check" />Human follow up, custom home searches, and showing requests</li>
-          <li><Icon name="check" />Slack alerts, weekly reports, and strategy check ins</li>
-        </ul>
-        <p class="price-line"><strong>$1,500 covers your first three months.</strong> Then $499 a month. No minimum contract.</p>
-        <div class="row-actions">
-          <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
-          <a class="btn btn-outline" href="/comment-to-client/">How It Works</a>
+    <div class="offers">
+      <article class="offer">
+        <Photo name="fireplace" ratio={16/10} sizes="(max-width:900px) 100vw, 50vw" decorative />
+        <div class="offer-body">
+          <span class="path-k">For leads from social</span>
+          <h3>Comment to Client</h3>
+          <ul class="ticks">
+            <li><Icon name="check" />Instant DM replies on Instagram and Facebook</li>
+            <li><Icon name="check" />Contact capture and CRM setup, including Follow Up Boss</li>
+            <li><Icon name="check" />Real people follow up until the lead books</li>
+            <li><Icon name="check" />Slack alerts and weekly reports</li>
+          </ul>
+          <p class="price-line"><strong>$1,500 covers your first three months.</strong> Then $499 a month. No minimum contract.</p>
+          <a class="more" href="/comment-to-client/">How Comment to Client works →</a>
         </div>
-      </div>
-      <ol class="steps steps-stack">
-        <li><div class="ico"><Icon name="bolt" /></div><span class="sn">Step 1</span><h3>Instant replies</h3><p>Comments trigger guided DM conversations.</p></li>
-        <li><div class="ico"><Icon name="db" /></div><span class="sn">Step 2</span><h3>Capture and organize</h3><p>We collect contact details and stage each lead in your CRM.</p></li>
-        <li class="people"><div class="ico"><Icon name="users" /></div><span class="sn">Step 3</span><h3>Real people follow up</h3><p>Our team chases stalled conversations and books next steps.</p></li>
-      </ol>
-    </div>
-
-    <div class="proof">
-      <img src="/images/natalie-reyna.jpg" alt="Natalie Reyna" width="120" height="120" loading="lazy" decoding="async" />
-      <div>
-        <div class="stats">
-          <div class="stat"><div class="num">236</div><div class="lbl">Conversations</div></div>
-          <div class="stat"><div class="num">102</div><div class="lbl">Contacts captured</div></div>
-          <div class="stat"><div class="num">17</div><div class="lbl">Tour requests or appointments</div></div>
+      </article>
+      <article class="offer">
+        <Photo name="neutral" ratio={16/10} sizes="(max-width:900px) 100vw, 50vw" decorative />
+        <div class="offer-body">
+          <span class="path-k">For everything after the lead</span>
+          <h3>AI supported VAs</h3>
+          <ul class="ticks">
+            <li><Icon name="check" />A dedicated, full time VA trained on your systems</li>
+            <li><Icon name="check" />Routine work automated, so it runs the same way every time</li>
+            <li><Icon name="check" />More of your VA’s day spent on your leads and clients</li>
+            <li><Icon name="check" />Daily reports and a team manager who keeps it on track</li>
+          </ul>
+          <p class="price-line"><strong>Transaction coordinators, ISAs, executive assistants, and social media.</strong> Free replacement if it’s not a fit.</p>
+          <a class="more" href="/services/">See every role →</a>
         </div>
-        <p class="who"><strong>Natalie Reyna, Realtor.</strong> Reported results in one month. Individual results do not guarantee future results.</p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- OFFER 2: VA PLACEMENT -->
-<section class="alt" id="virtual-assistants">
-  <div class="wrap-wide" style="max-width:1048px">
+<!-- THE MODEL -->
+<section class="model">
+  <div class="wrap">
     <div class="head">
-      <span class="pill">Ready to scale</span>
-      <h2>Add a dedicated assistant to your team.</h2>
-      <p>Comment to Client fills your pipeline. A dedicated VA works it. We find, vet, train, and support them for you.</p>
+      <span class="pill">How we work</span>
+      <h2>We built Comment to Client this way. Your VA works the same way.</h2>
+      <p>Automations reply in seconds. Real people follow up and close the loop. Every VA we place gets the same model.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><span class="model-n">01</span><h3>Automate the routine</h3><p>We automate what we can. The repeat work gets done the same way, every time.</p></div>
+      <div class="card"><span class="model-n">02</span><h3>People on the relationships</h3><p>Your VA spends the time it saves where it counts: talking to your leads and clients.</p></div>
+      <div class="card"><span class="model-n">03</span><h3>Improve every week</h3><p>Our team reviews the results and tunes the automations. The process keeps getting better.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="alt" id="results">
+  <div class="wrap-wide" style="max-width:1100px">
+    <div class="head">
+      <span class="pill">Results</span>
+      <h2>Proof from both sides.</h2>
+    </div>
+    <h3 class="proof-h">Comment to Client</h3>
+    <div class="proof-pair">
+      <div class="proof">
+        <img src="/images/natalie-reyna.jpg" alt="Natalie Reyna" width="96" height="96" loading="lazy" decoding="async" />
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="num">236</div><div class="lbl">Conversations</div></div>
+            <div class="stat"><div class="num">102</div><div class="lbl">Contacts captured</div></div>
+            <div class="stat"><div class="num">17</div><div class="lbl">Tour requests or appointments</div></div>
+          </div>
+          <p class="who"><strong>Natalie Reyna, Realtor.</strong> Reported results in one month.</p>
+        </div>
+      </div>
+      <div class="proof">
+        <picture><source srcset="/images/maria-mendez.webp" type="image/webp" /><img src="/images/maria-mendez.jpg" alt="Maria Mendez" width="96" height="96" loading="lazy" decoding="async" /></picture>
+        <div>
+          <div class="stats">
+            <div class="stat"><div class="num">330</div><div class="lbl">Conversations</div></div>
+            <div class="stat"><div class="num">22</div><div class="lbl">Home search requests</div></div>
+            <div class="stat"><div class="num">6</div><div class="lbl">Escrows</div></div>
+          </div>
+          <p class="who"><strong>Maria Mendez, Realtor.</strong> Reported results in one month.</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="proof-h" style="margin-top:64px">AI supported VAs</h3>
+    <Proof />
+    <p class="disclaimer">Individual results do not guarantee future results.</p>
+  </div>
+</section>
+
+<!-- LADDER -->
+<section id="virtual-assistants">
+  <div class="wrap-wide" style="max-width:1240px">
+    <div class="head">
+      <span class="pill">Grow at your pace</span>
+      <h2>Start with the lead. Build the team.</h2>
+      <p>Most agents start with Comment to Client. Then they add a VA to work the leads and run the deals that follow.</p>
     </div>
     <ol class="path">
       <li class="on"><span class="sn">Stage 1</span><h3>Capture every lead</h3><p>Start with Comment to Client. Stop losing buyers in your DMs.</p></li>
-      <li><span class="sn">Stage 2</span><h3>Hand off the busywork</h3><p>Add a TC or executive assistant. Get your hours back.</p></li>
+      <li><span class="sn">Stage 2</span><h3>Add an AI supported VA</h3><p>A TC or executive assistant takes the busywork. You get your hours back.</p></li>
       <li><span class="sn">Stage 3</span><h3>Build your team</h3><p>Add an ISA and social media support. Grow without the overhead.</p></li>
     </ol>
     <div class="roles">
@@ -151,21 +218,16 @@ const schema = [organization, website, faqPage(faqs)];
         <a class="role" href={r.href}><Photo name={r.photo as any} ratio={4/3} sizes="(max-width:980px) 50vw, 25vw" decorative /><div class="role-body"><h3>{r.title}</h3><p>{r.body}</p><span class="more">Learn more →</span></div></a>
       ))}
     </div>
-    <Proof />
-    <div class="center-cta">
-      <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
-      <p class="sub" style="margin-top:14px">Not sure which role you need? <a href={LINKS.getStarted} target="_blank" rel="noopener">Take the quick assessment.</a></p>
-    </div>
   </div>
 </section>
 
 <!-- COMPARE -->
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="head">
       <span class="pill">Why Virtuleverage</span>
       <h2>Skip the hiring headache.</h2>
-      <p>We handle recruiting, vetting, training, and HR. You get a trained assistant in days, not months.</p>
+      <p>We handle recruiting, vetting, training, automation, and HR. You get a trained assistant in days, not months.</p>
     </div>
     <div class="compare">
       <table>
@@ -177,17 +239,11 @@ const schema = [organization, website, faqPage(faqs)];
         </tbody>
       </table>
     </div>
-
-    <ol class="steps steps-3">
-      <li><span class="sn">Step 1</span><h3>Discovery</h3><p>We learn your business, your systems, and the role you need.</p></li>
-      <li><span class="sn">Step 2</span><h3>Screen and test</h3><p>Background checks, DISC assessment, interview, and skills test.</p></li>
-      <li><span class="sn">Step 3</span><h3>Train and support</h3><p>We train your VA on your tools. An account manager stays with you.</p></li>
-    </ol>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="alt" id="faq">
+<section id="faq">
   <div class="wrap">
     <div class="head">
       <span class="pill">FAQ</span>
@@ -205,8 +261,8 @@ const schema = [organization, website, faqPage(faqs)];
 <section class="final">
   <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
   <div class="wrap">
-    <h2>Stop losing leads. Start building leverage.</h2>
-    <p class="lede">Book a strategy call. We map your lead flow and show you where Comment to Client fits.</p>
+    <h2>Nothing falls through. Let’s prove it.</h2>
+    <p class="lede">Book a strategy call. We map your lead flow and show you where we fit.</p>
     <div class="final-actions">
       <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
       <a class="btn btn-ghost" href="/services/">See VA Services</a>
