@@ -607,3 +607,14 @@ a.path-card{color:var(--muted)}
 a.path-card h2{color:var(--text)}
 .proof-pair .proof > *{min-width:0}
 @media (max-width:600px){.proof-pair .proof{grid-template-columns:1fr;justify-items:center;text-align:center}.proof-pair .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.proof-pair .stat .num{font-size:20px}}
+
+/* Who we support (real estate verticals) */
+.verticals .card h3{margin-top:4px}
+.verticals .v-lede{color:var(--muted);font-size:15px;margin:4px 0 16px}
+.verticals .ticks{margin:0}
+.vert-strip{margin-top:48px;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.vert-strip .vert-k{margin:0;font-weight:600;color:var(--navy, #0B1B3F)}
+.vert-strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;flex:1}
+.vert-strip li{display:flex;align-items:center;gap:8px;font-size:15px}
+.vert-strip li svg{width:18px;height:18px;color:var(--blue)}
+.vert-strip .more{font-weight:600;color:var(--blue);text-decoration:none;font-size:14px}
