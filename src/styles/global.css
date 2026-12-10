@@ -1,7 +1,7 @@
 :root{
   /* Brand (from the current site) */
-  --blue:#3B5BFE;
-  --blue-dark:#2F4BE0;
+  --blue:#3461FF;
+  --blue-dark:#2A52E6;
   --lime:#EBFF2D;
   --ink:#26233C;
   --green:#22C55E;
@@ -14,7 +14,7 @@
   --muted:#6B6B80;
   --line:#E6E7EC;
   --pill:#E8ECFF;
-  --pill-text:#3B5BFE;
+  --pill-text:#3461FF;
   --btn-dark:#26233C;
   --btn-dark-text:#FFFFFF;
   --shadow:0 18px 40px -18px rgba(38,35,60,.28);
@@ -161,7 +161,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stat .si svg{width:26px;height:26px}
 .stat .num{font-size:28px;font-weight:800;color:var(--text);margin-top:12px;letter-spacing:-0.02em}
 .stat .lbl{font-size:13.5px;font-weight:300;line-height:1.35;margin-top:2px}
-.stat.hero-stat{grid-column:1 / -1;background:var(--blue);border:3px solid var(--lime);padding:34px 28px;box-shadow:0 24px 40px -20px rgba(59,91,254,.7)}
+.stat.hero-stat{grid-column:1 / -1;background:var(--blue);border:3px solid var(--lime);padding:34px 28px;box-shadow:0 24px 40px -20px rgba(52,97,255,.7)}
 .stat.hero-stat .si{color:var(--lime)}
 .stat.hero-stat .si svg{width:38px;height:38px}
 .stat.hero-stat .num{color:#fff;font-size:48px;margin-top:20px}
@@ -202,7 +202,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .center-cta .btn{margin-top:24px}
 
 /* Pricing */
-.plan{position:relative;max-width:640px;margin:52px auto 0;border-radius:18px;padding:40px;color:#C9CCE8;background:linear-gradient(135deg,#26233C 0%,#2D3A8F 45%,#3B5BFE 100%);border:1.5px solid var(--lime);box-shadow:0 30px 60px -28px rgba(38,35,60,.7)}
+.plan{position:relative;max-width:640px;margin:52px auto 0;border-radius:18px;padding:40px;color:#C9CCE8;background:linear-gradient(135deg,#26233C 0%,#2D3A8F 45%,#3461FF 100%);border:1.5px solid var(--lime);box-shadow:0 30px 60px -28px rgba(38,35,60,.7)}
 @media (max-width:600px){.plan{padding:30px 22px}}
 .ribbon{position:absolute;top:-14px;right:-14px;background:var(--lime);color:#26233C;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;transform:rotate(9deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
 @media (max-width:600px){.ribbon{right:10px}}
@@ -231,7 +231,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Support */
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
 @media (max-width:860px){.grid-3{grid-template-columns:1fr}}
-.blue-banner{margin-top:32px;background:var(--blue);border:3px solid var(--lime);border-radius:18px;padding:36px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;box-shadow:0 24px 40px -22px rgba(59,91,254,.7)}
+.blue-banner{margin-top:32px;background:var(--blue);border:3px solid var(--lime);border-radius:18px;padding:36px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;box-shadow:0 24px 40px -22px rgba(52,97,255,.7)}
 @media (max-width:860px){.blue-banner{grid-template-columns:1fr;padding:28px}}
 .blue-banner h3{color:#fff;font-size:clamp(22px,2.6vw,28px);font-weight:800}
 .blue-banner p{color:#E3E8FF;font-weight:300}
@@ -271,7 +271,7 @@ details[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
 details > div{padding:0 20px 20px;font-size:15px;font-weight:300;max-width:64ch}
 
 /* Final gradient band */
-.final{background:linear-gradient(120deg,#3B5BFE 0%,#8AA4A0 45%,#C8DE56 72%,#EBFF2D 100%);text-align:center;padding:100px 0}
+.final{background:linear-gradient(120deg,#3461FF 0%,#8AA4A0 45%,#C8DE56 72%,#EBFF2D 100%);text-align:center;padding:100px 0}
 .final h2{color:#fff;font-size:clamp(30px,4vw,46px);font-weight:800;max-width:26ch;margin:0 auto;text-shadow:0 2px 18px rgba(38,35,60,.18)}
 .final p.lede{color:#fff;margin:18px auto 0;font-size:18px;max-width:52ch;text-shadow:0 1px 10px rgba(38,35,60,.2)}
 .final-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
@@ -366,3 +366,5 @@ a.role .more{display:inline-block;margin-top:14px;font-size:14px;font-weight:600
 .steps.steps-3{grid-template-columns:repeat(3,1fr);margin-top:48px}
 @media (max-width:760px){.steps.steps-3{grid-template-columns:1fr}}
 .split > *{min-width:0}
+.logo img{display:block;height:auto;max-width:100%}
+@media (max-width:420px){.site-header .logo img{height:24px;width:auto}}

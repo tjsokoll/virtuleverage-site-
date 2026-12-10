@@ -31,4 +31,4 @@ Environment variables (Vercel > Settings > Environment Variables):
 
 ## Before launch
 
-Search the code for `VERIFY`, `LOGO`, and `PLAYBOOK_FORM`.
+Search the code for `VERIFY` and `PLAYBOOK_FORM`.

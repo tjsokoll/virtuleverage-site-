@@ -1,4 +1,18 @@
 ---
-// LOGO: inline recreation of the hourglass mark. Swap in the official file when available.
+// Official Virtuleverage horizontal lockup. "dark" variant is the white logo for dark backgrounds.
+interface Props { variant?: 'light' | 'dark'; height?: number }
+const { variant = 'light', height = 30 } = Astro.props;
+const width = Math.round(height * (579 / 96));
 ---
-<svg aria-hidden="true" viewBox="0 0 22 26"><rect x="1" y="0" width="20" height="3.2" rx="1" fill="#3B5BFE"/><rect x="1" y="22.8" width="20" height="3.2" rx="1" fill="#3B5BFE"/><path d="M4 4.5h14c0 4-3 6.2-5.3 8.5C15 15.3 18 17.5 18 21.5H4c0-4 3-6.2 5.3-8.5C7 10.7 4 8.5 4 4.5z" fill="none" stroke="#3B5BFE" stroke-width="2"/><path d="M7.2 19.8c.8-1.8 2.3-2.9 3.8-3.6 1.5.7 3 1.8 3.8 3.6z" fill="#3B5BFE"/></svg>
+{variant === 'dark' ? (
+  <picture>
+    <source srcset="/images/logo-white.webp" type="image/webp" />
+    <img src="/images/logo-white.png" alt="Virtuleverage" width={width} height={height} />
+  </picture>
+) : (
+  <picture>
+    <source srcset="/images/logo-white.webp" type="image/webp" media="(prefers-color-scheme: dark)" />
+    <source srcset="/images/logo.webp" type="image/webp" />
+    <img src="/images/logo.png" alt="Virtuleverage" width={width} height={height} />
+  </picture>
+)}

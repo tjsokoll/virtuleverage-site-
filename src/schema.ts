@@ -8,7 +8,7 @@ export const organization = {
   '@id': orgId,
   name: 'Virtuleverage',
   url: SITE.url,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/icon-512.png`,
   description: 'Comment to Client lead follow up and dedicated virtual assistants for real estate agents.',
   areaServed: 'US',
   knowsAbout: ['Real estate lead follow up', 'Instagram DM automation', 'Transaction coordination', 'Inside sales agents', 'Virtual assistants'],
