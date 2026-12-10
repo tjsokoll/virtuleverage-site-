@@ -30,7 +30,7 @@
     },
     {
       "source": "/prices/",
-      "destination": "/pricing/",
+      "destination": "/services/",
       "permanent": true
     },
     {

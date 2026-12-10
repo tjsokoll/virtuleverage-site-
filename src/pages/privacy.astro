@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT } from '../config';
+// LEGAL_REVIEW: starter policy. Have counsel review before launch.
+const updated = 'December 10, 2026';
+---
+<Base title="Privacy Policy | Virtuleverage" description="How Virtuleverage collects, uses, and protects your information.">
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <span class="pill soft">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p class="hero-lede">Last updated {updated}.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap prose">
+    <h2>What we collect</h2>
+    <p>We collect information you give us when you book a call, fill out a form, or email us. That includes your name, email, phone number, and details about your business.</p>
+    <p>We also collect usage data through cookies and similar tools, including the Meta Pixel and Google Analytics. This data includes pages visited, links clicked, device type, and approximate location.</p>
+    <h2>How we use it</h2>
+    <ul>
+      <li>To respond to you and deliver our services</li>
+      <li>To schedule calls and send information you request</li>
+      <li>To measure and improve our website and advertising</li>
+      <li>To show you relevant ads on Meta platforms</li>
+    </ul>
+    <h2>Who we share it with</h2>
+    <p>We share data with service providers that help us run our business, such as Calendly, Typeform, Google, and Meta. We do not sell your personal information.</p>
+    <h2>Your choices</h2>
+    <p>You can block cookies in your browser settings. You can manage ad preferences in your Meta and Google account settings. To access or delete your information, email us.</p>
+    <h2>Contact</h2>
+    <p>Questions about this policy? Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+  </div>
+</section>
+</Base>

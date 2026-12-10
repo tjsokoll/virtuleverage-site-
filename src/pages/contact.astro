@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS, CONTACT, SITE } from '../config';
+import { organization, breadcrumbs, orgId } from '../schema';
+
+const schema = [
+  { ...organization, email: CONTACT.email, telephone: `+1-${CONTACT.phone}`,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CONTACT.email, telephone: `+1-${CONTACT.phone}`, areaServed: 'US', availableLanguage: 'English' } },
+  { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Virtuleverage', url: `${SITE.url}/contact/`, about: { '@id': orgId } },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]),
+];
+---
+<Base
+  title="Contact Virtuleverage | Book a Call or Get in Touch"
+  description="Book a Comment to Client strategy call, talk to our team about a virtual assistant, or email and call Virtuleverage directly."
+  schema={schema}
+>
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Contact</span></nav>
+    <span class="pill soft">Contact</span>
+    <h1>Let’s talk. <span class="accent">Pick the fastest way.</span></h1>
+    <p class="hero-lede">Book a call and skip the back and forth. Or reach us directly.</p>
+
+    <div class="contact-grid">
+      <div class="card">
+        <div class="ico"><Icon name="chatcheck" /></div>
+        <h3>Comment to Client</h3>
+        <p>See how we turn your comments into clients. We review your process and CRM.</p>
+        <a class="btn btn-lime btn-sm" href={LINKS.c2cCall} target="_blank" rel="noopener">Book a Strategy Call</a>
+      </div>
+      <div class="card">
+        <div class="ico"><Icon name="users" /></div>
+        <h3>Virtual assistants</h3>
+        <p>Talk through the role you need. We map it and start the search.</p>
+        <a class="btn btn-dark btn-sm" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
+      </div>
+      <div class="card">
+        <div class="ico"><Icon name="chat" /></div>
+        <h3>Reach us directly</h3>
+        <p>Email: <a class="plain" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+        <p style="margin-top:6px">Phone: <a class="plain" href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
+        <a class="btn btn-outline btn-sm" href={LINKS.getStarted} target="_blank" rel="noopener">Take the Quick Assessment</a>
+      </div>
+    </div>
+    <p class="hero-for" style="margin-top:32px">Looking for work as a VA? <a href="/careers/">See careers.</a></p>
+  </div>
+</section>
+</Base>

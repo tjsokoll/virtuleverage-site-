@@ -20,3 +20,9 @@ export const NAV = [
   { href: '/services/', label: 'VA Services' },
   { href: '/about/', label: 'About' },
 ];
+
+export const CONTACT = {
+  email: 'info@virtuleverage.com',
+  phone: '562-362-4607',
+  phoneHref: 'tel:+15623624607',
+};

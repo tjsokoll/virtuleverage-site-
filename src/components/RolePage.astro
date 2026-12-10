@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { LINKS, SITE } from '../config';
+import { organization, breadcrumbs, faqPage, orgId } from '../schema';
+import { includes, steps, placementFaqs } from '../data/placement';
+
+interface Group { title: string; icon: string; items: string[] }
+interface Props {
+  path: string;
+  name: string;            // e.g. "Transaction Coordinator"
+  metaTitle: string;
+  metaDescription: string;
+  pill: string;
+  h1: string;
+  h1Accent: string;
+  lede: string;
+  whyTitle: string;
+  whyBody: string;
+  groups: Group[];
+  pairTitle: string;
+  pairBody: string;
+  faqs?: { q: string; a: string }[];
+  showIncludes?: boolean;
+  finalTitle?: string;
+  finalLede?: string;
+}
+const p = Astro.props;
+const faqs = [...(p.faqs ?? []), ...(p.showIncludes === false ? [] : placementFaqs)];
+const schema = [
+  organization,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE.url}${p.path}#service`,
+    name: `Virtual ${p.name} for real estate agents`,
+    serviceType: p.name,
+    provider: { '@id': orgId },
+    areaServed: 'US',
+    audience: { '@type': 'BusinessAudience', name: 'Real estate agents and teams' },
+    description: p.metaDescription,
+  },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: p.name, path: p.path }]),
+  faqPage(faqs),
+];
+---
+<Base title={p.metaTitle} description={p.metaDescription} schema={schema}
+  headerCta={{ href: LINKS.discoveryCall, label: 'Talk to Our Team' }}>
+
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span aria-current="page">{p.name}</span></nav>
+    <span class="pill soft">{p.pill}</span>
+    <h1>{p.h1} <span class="accent">{p.h1Accent}</span></h1>
+    <p class="hero-lede">{p.lede}</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
+      <a class="btn btn-outline" href={LINKS.getStarted} target="_blank" rel="noopener">Find Your Fit</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">What they handle</span>
+      <h2>{p.whyTitle}</h2>
+      <p>{p.whyBody}</p>
+    </div>
+    <div class={p.groups.length === 3 ? 'grid-3' : 'grid-2'}>
+      {p.groups.map((g) => (
+        <div class="card">
+          <div class="ico"><Icon name={g.icon as any} /></div>
+          <h3>{g.title}</h3>
+          <ul class="ticks small">{g.items.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<slot name="extra" />
+
+{p.showIncludes !== false && (
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">Every placement includes</span>
+        <h2>We do the hiring. You get the help.</h2>
+      </div>
+      <ul class="incl">{includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+      <ol class="steps" style="margin-top:56px">
+        {steps.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+)}
+
+<section class={p.showIncludes !== false ? 'alt' : ''}>
+  <div class="wrap">
+    <div class="blue-banner">
+      <div>
+        <h3>{p.pairTitle}</h3>
+      </div>
+      <div>
+        <p>{p.pairBody}</p>
+        <a class="btn btn-lime" href="/comment-to-client/" style="margin-top:18px">See Comment to Client</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class={p.showIncludes !== false ? '' : 'alt'}>
+  <div class="wrap">
+    <div class="head"><span class="pill">FAQ</span><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      {faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>{p.finalTitle ?? `Put ${/^[aeiou]/i.test(p.name) ? "an" : "a"} ${p.name.toLowerCase()} on your team.`}</h2>
+    <p class="lede">{p.finalLede ?? 'Book a discovery call. We map the role and start the search.'}</p>
+    <div class="final-actions">
+      <a class="btn btn-dark" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
+      <a class="btn btn-ghost" href="/services/">See All Roles</a>
+    </div>
+  </div>
+</section>
+</Base>
