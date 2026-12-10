@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKS } from '../config';
 import { organization, website, faqPage } from '../schema';
+import Proof from '../components/Proof.astro';
 
 const roles = [
   { href: '/transaction-coordinator/', title: 'Transaction Coordinator', body: 'Contract to close. We track every deadline, document, and party so nothing slips.' },
@@ -147,6 +148,7 @@ const schema = [organization, website, faqPage(faqs)];
         <a class="role" href={r.href}><h3>{r.title}</h3><p>{r.body}</p><span class="more">Learn more →</span></a>
       ))}
     </div>
+    <Proof />
     <div class="center-cta">
       <a class="btn btn-dark" href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to Our Team</a>
       <p class="sub" style="margin-top:14px">Not sure which role you need? <a href={LINKS.getStarted} target="_blank" rel="noopener">Take the quick assessment.</a></p>

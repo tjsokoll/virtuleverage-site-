@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { LINKS, SITE } from '../config';
 import { organization, breadcrumbs, faqPage, orgId } from '../schema';
 import { includes, steps, placementFaqs } from '../data/placement';
+import Proof from './Proof.astro';
 
 interface Group { title: string; icon: string; items: string[] }
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
   pairBody: string;
   faqs?: { q: string; a: string }[];
   showIncludes?: boolean;
+  proof?: ('lorico' | 'wang')[];
   finalTitle?: string;
   finalLede?: string;
 }
@@ -88,6 +90,7 @@ const schema = [
         <span class="pill">Every placement includes</span>
         <h2>We do the hiring. You get the help.</h2>
       </div>
+      {p.proof && <Proof people={p.proof} />}
       <ul class="incl">{includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
       <ol class="steps" style="margin-top:56px">
         {steps.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}

@@ -1,0 +1,24 @@
+---
+import { vaStats, quotes } from '../data/proof';
+interface Props { stats?: boolean; people?: ('lorico' | 'wang')[] }
+const { stats = true, people = ['lorico', 'wang'] } = Astro.props;
+---
+{stats && (
+  <div class="va-stats">
+    {vaStats.map((s) => <div class="stat"><div class="num">{s.num}</div><div class="lbl">{s.lbl}</div></div>)}
+  </div>
+)}
+{people.length > 0 && (
+  <div class={people.length > 1 ? 'quotes two' : 'quotes'}>
+    {people.map((k) => {
+      const q = quotes[k];
+      return (
+        <figure class="quote">
+          <blockquote>“{q.quote}”</blockquote>
+          <p class="q-result">{q.result}</p>
+          <figcaption><strong>{q.name}</strong>, {q.org}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+)}

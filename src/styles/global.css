@@ -399,3 +399,16 @@ a.role.feature{padding:40px;border:2px solid var(--lime);background:linear-gradi
 a.role.feature h2{font-size:clamp(26px,3vw,34px);margin-top:14px}
 a.role.feature p{font-size:16.5px;margin-top:10px;max-width:62ch;color:#4A4960}
 p.center-cta.sub{margin-top:28px;font-weight:300}
+/* Proof: VA stats and client quotes */
+.va-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+@media (max-width:860px){.va-stats{grid-template-columns:1fr 1fr}}
+.va-stats .stat{text-align:center;box-shadow:none}
+.va-stats .stat .num{margin-top:0;font-size:34px;color:var(--blue)}
+.quotes{display:grid;gap:22px;margin-top:28px;max-width:760px;margin-left:auto;margin-right:auto}
+.quotes.two{grid-template-columns:1fr 1fr;max-width:none}
+@media (max-width:860px){.quotes.two{grid-template-columns:1fr}}
+.quote{margin:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:14px;padding:26px 28px}
+.quote blockquote{margin:0;color:var(--text);font-size:18px;font-weight:600;line-height:1.45}
+.quote .q-result{margin-top:12px;font-size:15px;font-weight:300}
+.quote figcaption{margin-top:14px;font-size:14px}
+.quote figcaption strong{color:var(--text)}

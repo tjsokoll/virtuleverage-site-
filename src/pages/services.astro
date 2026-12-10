@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import { LINKS, SITE } from '../config';
 import { organization, breadcrumbs, faqPage, orgId } from '../schema';
 import { includes, steps, placementFaqs } from '../data/placement';
+import Proof from '../components/Proof.astro';
 
 const roles = [
   { href: '/transaction-coordinator/', title: 'Transaction Coordinator', icon: 'doc', body: 'Contract to close. Escrow, documents, deadlines, and every party kept on track.' },
@@ -80,7 +81,8 @@ const schema = [
       <span class="pill">Every placement includes</span>
       <h2>We do the hiring. You get the help.</h2>
     </div>
-    <ul class="incl">{includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+    <Proof />
+    <ul class="incl" style="margin-top:56px">{includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
     <ol class="steps" style="margin-top:56px">
       {steps.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
     </ol>
