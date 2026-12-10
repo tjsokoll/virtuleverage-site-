@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import { LINKS } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <div>
+      <a class="logo" href="/"><Logo />Virtuleverage</a>
+      <p style="margin-top:12px;max-width:34ch">Lead follow up and virtual assistants for real estate agents.</p>
+    </div>
+    <div class="foot-links">
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/comment-to-client/">Comment to Client</a></li>
+          <li><a href="/transaction-coordinator/">Transaction Coordinator</a></li>
+          <li><a href="/inside-sales-agent/">Inside Sales Agent</a></li>
+          <li><a href="/executive-assistant/">Executive Assistant</a></li>
+          <li><a href="/social-media-management/">Social Media Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/careers/">Careers</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get started</h2>
+        <ul>
+          <li><a href={LINKS.c2cCall} target="_blank" rel="noopener">Book a strategy call</a></li>
+          <li><a href={LINKS.discoveryCall} target="_blank" rel="noopener">Talk to our team</a></li>
+          <li><a href={LINKS.getStarted} target="_blank" rel="noopener">Find your fit</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="foot-base">© {year} Virtuleverage. All rights reserved.</p>
+</footer>

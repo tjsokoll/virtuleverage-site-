@@ -1,0 +1,22 @@
+// Single source of truth for links and IDs used across the site.
+export const SITE = {
+  name: 'Virtuleverage',
+  url: 'https://virtuleverage.com',
+  tagline: 'Lead follow up and virtual assistants for real estate agents',
+  metaPixelId: '269399138729012',
+  // Set PUBLIC_GA4_ID in Vercel. GA4 does not load while it is empty or the placeholder.
+  ga4Id: import.meta.env.PUBLIC_GA4_ID ?? '',
+  playbookFormAction: import.meta.env.PUBLIC_PLAYBOOK_FORM_ACTION ?? '',
+};
+
+export const LINKS = {
+  c2cCall: 'https://calendly.com/nica-virtuleverage/demo-comment-to-client',
+  discoveryCall: 'https://calendly.com/nica-virtuleverage/connect',
+  getStarted: 'https://kl1tk8iluo9.typeform.com/to/uP6HflDt',
+};
+
+export const NAV = [
+  { href: '/comment-to-client/', label: 'Comment to Client' },
+  { href: '/services/', label: 'VA Services' },
+  { href: '/about/', label: 'About' },
+];
