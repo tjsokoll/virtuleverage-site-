@@ -1,0 +1,374 @@
+---
+import Photo from '../components/Photo.astro';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE } from '../config';
+import { organization, breadcrumbs, faqPage, orgId } from '../schema';
+
+// Maria Mendez verified by TJ 2026-12-10. Set false to hide her block.
+const SHOW_MARIA = true;
+// The playbook offer shows only once PUBLIC_PLAYBOOK_FORM_ACTION points at a real email platform endpoint.
+const PLAYBOOK = Boolean(SITE.playbookFormAction);
+
+const faqs = [
+  { q: 'What exactly is Comment to Client?', a: 'Comment to Client is a managed service from Virtuleverage. It pairs social media automations with a lead generation VA team. We reply to comments and DMs, capture contact details, organize leads in your CRM, and follow up when conversations stall.' },
+  { q: 'Which platforms do you support?', a: 'Instagram and Facebook.' },
+  { q: 'Do I need a CRM?', a: 'Yes. CRM integration is part of the workflow. Many of our clients use Follow Up Boss. We review your setup on the strategy call.' },
+  { q: 'What do I need to do on my end?', a: 'Post at least three home tours per week. Use keyword captions. Keep a property tracker with the details your DM workflows need. Consistent content gives the process something to work with.' },
+  { q: 'How long does setup take?', a: 'Plan on one to two weeks for onboarding and setup.' },
+  { q: 'How much does it cost?', a: '$1,500 covers your first three months. After that, it is $499 a month. We walk through payment details on your strategy call.' },
+  { q: 'Is there a minimum contract?', a: 'No. We recommend 90 days for the process to build momentum. Give us 30 days of notice if you decide to cancel.' },
+  { q: 'Do you guarantee a certain number of leads or sales?', a: 'No. Results depend on your content, your audience, and lead activity. Comment to Client gives you a managed follow up process. It does not guarantee a set number of leads, appointments, or closings.' },
+];
+if (PLAYBOOK) faqs.push({ q: 'What if I am not ready to book a call?', a: 'Start with our free playbook, Steal Our Automation: the Comment to DM playbook we run for agents. It covers the keywords, DM flow, and follow up approach we use with agents.' });
+
+const schema = [
+  organization,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE.url}/comment-to-client/#service`,
+    name: 'Comment to Client',
+    serviceType: 'Social media lead follow up for real estate agents',
+    provider: { '@id': orgId },
+    areaServed: 'US',
+    audience: { '@type': 'BusinessAudience', name: 'Real estate agents' },
+    description: 'Managed Instagram and Facebook lead follow up. Automated DM replies, contact capture, CRM organization, and human follow up.',
+    offers: [
+      { '@type': 'Offer', name: 'First three months', price: '1500', priceCurrency: 'USD', description: 'Covers setup and months one to three.' },
+      { '@type': 'Offer', name: 'Monthly service from month four', price: '499', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '499', priceCurrency: 'USD', unitCode: 'MON' } },
+    ],
+  },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Comment to Client', path: '/comment-to-client/' }]),
+  faqPage(faqs),
+];
+const call = LINKS.call;
+---
+<Base
+  title="Comment to Client | Turn Instagram comments into real estate clients"
+  description="Comment to Client is a managed service for real estate agents. We reply to your Instagram and Facebook inquiries, capture contacts, organize leads in your CRM, and follow up when conversations stall."
+  ogImage="/og/comment-to-client.png"
+  schema={schema}
+>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap-wide">
+    <div>
+      <span class="pill soft">Comment to Client for real estate agents</span>
+      <h1>Your home tours get the views. <span class="accent">Our team turns them into clients.</span></h1>
+      <p class="hero-lede">Every comment is a potential buyer. We reply to your Instagram and Facebook inquiries, capture contact details, organize leads in your CRM, and follow up by hand when conversations stall.</p>
+      <p class="hero-kicker">You keep posting. We handle the follow up.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lime" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
+        <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
+      </div>
+      <p class="hero-for">For real estate agents ready to turn social media engagement into real conversations and potential clients.</p>
+    </div>
+
+    <div class="hero-media">
+      <Photo name="realtorTour" ratio={4/5} eager />
+    <div class="chat" role="img" aria-label="Example: a lead comments on a home tour, gets an instant DM with property links, and the Virtuleverage team follows up and adds them to the CRM.">
+        <div class="chat-top">Virtuleverage Automation</div>
+        <div class="chat-body">
+          <p class="chat-label">Lead commented on your post</p>
+          <div class="lead"><span class="av">JC</span><span class="b-in">“Love this one! 😍”</span></div>
+          <p class="chat-label r">Automated DM, instant</p>
+          <div class="b-out">Hi! 👋 Thank you for commenting on the 141 Hawthorne home tour. Here’s the link to that property:</div>
+          <div class="quick"><span>View Home Details</span><span>👉 See More Like This</span><span>Schedule 🏠 Tour</span></div>
+          <div class="team-note">
+            <span class="tn-ico"><Icon name="users" /></span>
+            <div><strong>Virtuleverage team, the next day</strong><span>No reply yet, so we followed up, captured JC’s email, and added them to your CRM for a custom home search.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">The Problem</span>
+      <h2>Your content gets attention. Who follows up on every lead?</h2>
+      <p>You create content, post home tours, and get people to engage. What happens after someone comments or sends a DM?</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="ico"><Icon name="chatlines" /></div><h3>Comments pile up while you work.</h3><p>You show properties, talk to clients, negotiate deals, and handle the daily demands of real estate.</p></div>
+      <div class="card"><div class="ico"><Icon name="moon" /></div><h3>Your inbox never closes.</h3><p>A buyer messages while you drive between showings, meet a client, or take a night off.</p></div>
+      <div class="card"><div class="ico"><Icon name="userx" /></div><h3>Interested leads get lost.</h3><p>Without a consistent process, conversations end before you capture contact details or move the prospect into your CRM.</p></div>
+      <div class="card"><div class="ico"><Icon name="trenddown" /></div><h3>Engagement is not opportunity.</h3><p>Views, likes, and comments feel good. They mean little if interested people never take the next step.</p></div>
+    </div>
+    <div class="statement">
+      <h3>Every unanswered comment is an opportunity you may never get back.</h3>
+      <p>You don’t need more busywork. You need a reliable way to turn the attention you already get into real conversations and potential clients.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSED FOLLOW UP -->
+<section>
+  <div class="wrap">
+    <div class="lime-card">
+      <div class="lc-head">
+        <span class="lc-ico"><Icon name="alert" /></span>
+        <div>
+          <h2>You paid for the attention with your time. Don’t waste it with missed follow up.</h2>
+          <p>You filmed the tour. Posted the reel. Got the comment. Then life got busy, and a potential client got left waiting.</p>
+        </div>
+      </div>
+      <ol class="num-list">
+        <li><span class="n">1</span><div><strong>They were interested.</strong><span class="t">They asked about the property.</span></div></li>
+        <li><span class="n">2</span><div><strong>You didn’t get back to them.</strong><span class="t">Another showing. Another call. Another message buried.</span></div></li>
+        <li><span class="n">3</span><div><strong>Now you may never know what you missed.</strong><span class="t">A conversation. A showing. A future client.</span></div></li>
+      </ol>
+      <div class="lime-band">Your content gets them interested. Your follow up decides what happens next.<span>And you can’t be in every DM while you run your business.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="alt" id="results">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Real Results</span>
+      <h2>What happens when social conversations have a process behind them?</h2>
+    </div>
+    <div class="client-row">
+      <div class="stats">
+        <div class="stat"><span class="si"><Icon name="chat" /></span><div class="num">236</div><div class="lbl">Conversations</div></div>
+        <div class="stat"><span class="si"><Icon name="trendup" /></span><div class="num">102</div><div class="lbl">Contacts captured</div></div>
+        <div class="stat hero-stat"><span class="si"><Icon name="calendar" /></span><div class="num">17</div><div class="lbl">Home tour requests or appointments</div></div>
+      </div>
+      <div class="person">
+        <img class="photo" src="/images/natalie-reyna.jpg" alt="Natalie Reyna" width="200" height="200" loading="lazy" decoding="async" />
+        <span class="period">Reported results in one month</span>
+        <p class="desc">Natalie’s results show social engagement moving past views and comments into named contacts and home tour requests.</p>
+        <p class="name">Natalie Reyna, Realtor</p>
+        <a class="handle" href="https://www.instagram.com/nataliejreyna/" target="_blank" rel="noopener"><Icon name="insta" />@nataliejreyna</a>
+      </div>
+    </div>
+
+    {SHOW_MARIA && (
+      <div class="client-row flip">
+        <div class="stats">
+          <div class="stat"><span class="si"><Icon name="chat" /></span><div class="num">330</div><div class="lbl">Conversations engaged</div></div>
+          <div class="stat"><span class="si"><Icon name="trendup" /></span><div class="num">26</div><div class="lbl">Contacts captured</div></div>
+          <div class="stat"><span class="si"><Icon name="search" /></span><div class="num">22</div><div class="lbl">Custom home search requests</div></div>
+          <div class="stat hero-stat"><span class="si"><Icon name="home" /></span><div class="num">6</div><div class="lbl">Escrows</div></div>
+        </div>
+        <div class="person">
+          <picture><source srcset="/images/maria-mendez.webp" type="image/webp" /><img class="photo" src="/images/maria-mendez.jpg" alt="Maria Mendez" width="200" height="200" loading="lazy" decoding="async" /></picture>
+          <span class="period">Reported results in one month</span>
+          <p class="desc">Maria’s results span the full lead journey, from social conversations and contact capture to home search interest and deals in escrow.</p>
+          <p class="name">Maria Mendez, Realtor</p>
+        </div>
+      </div>
+    )}
+
+    <div class="results-close">
+      <h3>Your comments are more than engagement. They start relationships with future clients.</h3>
+      <p>Comment to Client gives those conversations a process: automated replies, contact capture, CRM organization, and human follow up. <strong>You create the content. Our team moves the conversations forward.</strong></p>
+    </div>
+    <p class="disclaimer">Individual client results do not guarantee future results.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="wrap-wide" style="max-width:1140px">
+    <div class="head">
+      <span class="pill">How It Works</span>
+      <h2>From comment to client. Without managing every DM yourself.</h2>
+      <p>Our automations and lead generation VA team work together. They capture leads, organize your pipeline, and move interested prospects to their next step.</p>
+    </div>
+    <a class="video" id="ctc-video" href="https://www.youtube.com/watch?v=cbyge-qLVQY" target="_blank" rel="noopener" data-yt="cbyge-qLVQY" aria-label="Play video: How smart agents use comment automation to win more clients"><img src="/images/c2c-video-thumb.jpg" alt="" width="960" height="540" loading="lazy" decoding="async" /></a>
+
+    <ol class="steps">
+      <li><div class="ico"><Icon name="bolt" /></div><span class="sn">Step 1</span><h3>Instant replies</h3><p>Comments trigger guided DM conversations.</p></li>
+      <li><div class="ico"><Icon name="usercheck" /></div><span class="sn">Step 2</span><h3>Contact capture</h3><p>We collect lead details and follow up when conversations stall.</p></li>
+      <li><div class="ico"><Icon name="db" /></div><span class="sn">Step 3</span><h3>CRM integration</h3><p>We tag and stage each lead and add it to your existing follow up workflows.</p></li>
+      <li><div class="ico"><Icon name="home" /></div><span class="sn">Step 4</span><h3>Next steps</h3><p>We offer custom home searches and set up showing requests.</p></li>
+      <li class="people"><div class="ico"><Icon name="users" /></div><span class="sn">Step 5</span><h3>Real people behind it all</h3><p>Our team reviews conversations, chases missed opportunities, and keeps you posted with Slack alerts and weekly reports.</p></li>
+    </ol>
+
+    <div class="center-cta">
+      <p class="big">You create the content. We handle the follow up.</p>
+      <p class="sub">Works on Instagram and Facebook, with CRM integration and ongoing team support.</p>
+      <a class="btn btn-dark" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Pricing</span>
+      <h2>A clear investment. A team committed to your follow through.</h2>
+      <p>Your social media leads deserve a process you can rely on. You get ongoing support, reporting, and strategy check ins. Simple pricing. No long contract.</p>
+    </div>
+    <div class="plan">
+      <span class="ribbon">No minimum contract</span>
+      <div class="plan-name"><Icon name="sparkle" />Comment to Client</div>
+      <div class="price">$1,500 <small>for months 1 to 3</small></div>
+      <div class="setup">
+        <strong><Icon name="star" />Then $499 a month</strong>
+        <span>One payment covers setup and your first three months. Monthly billing starts in month four.</span>
+      </div>
+      <h4>Your service includes</h4>
+      <ul class="checks">
+        <li><Icon name="check" />Instagram and Facebook lead conversation workflows</li>
+        <li><Icon name="check" />Automation setup and integration with your CRM and tools</li>
+        <li><Icon name="check" />Ongoing human follow up when conversations stall</li>
+        <li><Icon name="check" />Weekly reports and Slack updates</li>
+        <li><Icon name="check" />Strategy check ins every two weeks for the first 90 days, then monthly</li>
+        <li><Icon name="check" />Onboarding and implementation in one to two weeks</li>
+      </ul>
+      <a class="btn btn-lime" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      <p class="plan-fine">On your strategy call we review your current process, CRM setup, and implementation needs.</p>
+    </div>
+    <div class="terms">
+      <div class="lime-card">
+        <div class="lc-head">
+          <span class="lc-ico"><Icon name="doc" /></span>
+          <div><h2>Straightforward terms</h2></div>
+        </div>
+        <ol class="num-list">
+          <li><span class="n">✓</span><div><strong>No minimum contract</strong></div></li>
+          <li><span class="n">✓</span><div><strong>Give the process 90 days to build momentum</strong></div></li>
+          <li><span class="n">✓</span><div><strong>Cancel with 30 days of notice</strong></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Done for you</span>
+      <h2>You’re not left to figure it out alone.</h2>
+      <p>Comment to Client is not a tool you set up and babysit. It pairs automations with a lead generation VA team that keeps conversations moving and your leads organized.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="ico"><Icon name="chatcheck" /></div><h3>Conversations get attention</h3><p>Automated replies start guided DM conversations. The team steps in when a conversation stalls or an opportunity slips.</p></div>
+      <div class="card"><div class="ico"><Icon name="layers" /></div><h3>Leads have a place to go</h3><p>We organize contact details in your CRM with tags, stages, and follow up workflows, so leads stop getting lost in the inbox.</p></div>
+      <div class="card"><div class="ico"><Icon name="bell" /></div><h3>You stay informed</h3><p>Weekly Slack reports and regular strategy check ins show you the activity and how the process performs.</p></div>
+    </div>
+    <div class="blue-banner">
+      <h3>Technology runs the workflow. People keep it moving.</h3>
+      <p>You stay focused on your real estate business. Comment to Client handles the follow through behind your social media.</p>
+    </div>
+  </div>
+</section>
+
+<!-- READY + PLAYBOOK -->
+<section class="alt" id="book-call">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Get Started</span>
+      <h2>Ready to turn more comments into clients?</h2>
+      <p>You already put in the work to create content and earn attention. Let’s talk about how Comment to Client follows through on those conversations, so you don’t have to manage every DM.</p>
+    </div>
+    <div class={PLAYBOOK ? 'fit-grid' : 'fit-grid single'}>
+      <div class="fit call">
+        <div class="fit-h"><span class="c"><Icon name="calcheck" /></span><h3>Book a strategy call</h3></div>
+        <p>On your strategy call, we cover:</p>
+        <ul class="fit-list">
+          <li><Icon name="check" />Your current process</li>
+          <li><Icon name="check" />Your CRM setup</li>
+          <li><Icon name="check" />Your implementation needs</li>
+        </ul>
+        <a class="btn btn-dark" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      </div>
+      {PLAYBOOK && (
+      <div class="fit book" id="playbook">
+        <div class="fit-h"><span class="c"><Icon name="book" /></span><h3>Not ready for a call yet?</h3></div>
+        <p class="pb-title">Start with our free playbook. Steal Our Automation: the Comment to DM playbook we run for agents.</p>
+        <p>Learn the keywords, DM flow, and follow up approach we use for agents.</p>
+        <!-- PLAYBOOK_FORM: set PUBLIC_PLAYBOOK_FORM_ACTION to the email platform endpoint. Until then, this card, its FAQ, and its final CTA button stay hidden. -->
+        <form id="playbook-form" action={SITE.playbookFormAction || undefined} method="post" novalidate>
+          <label for="pb-name">Name</label>
+          <input id="pb-name" name="name" type="text" autocomplete="name" required />
+          <label for="pb-email">Email</label>
+          <input id="pb-email" name="email" type="email" autocomplete="email" required />
+          <button class="btn btn-lime" type="submit">Get the Free Playbook</button>
+          <p class="form-msg" id="pb-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map((f) => (
+        <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
+  <div class="wrap">
+    <h2>Turn your social media attention into an organized lead process.</h2>
+    <p class="lede">You create the content. Comment to Client handles the conversations that come after.</p>
+    <div class="final-actions">
+      <a class="btn btn-dark" href={call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      {PLAYBOOK ? <a class="btn btn-ghost" href="#playbook">Get the Free Playbook</a> : <a class="btn btn-ghost" href="#how-it-works">See How It Works</a>}
+    </div>
+    <p class="fine">Consistent follow up. Organized leads. More chances to win clients.</p>
+  </div>
+</section>
+
+</Base>
+
+<script>
+  // YouTube click to play: thumbnail first, player loads on click.
+  const v = document.getElementById('ctc-video');
+  v?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+    f.title = 'How smart agents use comment automation to win more clients';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    const w = document.createElement('div');
+    w.className = 'video';
+    w.appendChild(f);
+    v.replaceWith(w);
+  });
+
+  // Playbook form. Submits to the email platform once PUBLIC_PLAYBOOK_FORM_ACTION is set.
+  const form = document.getElementById('playbook-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.querySelector<HTMLInputElement>('#pb-name')!;
+    const email = form.querySelector<HTMLInputElement>('#pb-email')!;
+    const msg = document.getElementById('pb-msg')!;
+    if (!name.value.trim()) { msg.textContent = 'Enter your name to get the playbook.'; name.focus(); return; }
+    if (!email.value.trim() || !email.validity.valid) { msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      if (!res.ok) throw new Error(String(res.status));
+      (window as any).fbq?.('track', 'Lead', { content_name: 'C2C playbook' });
+      (window as any).gtag?.('event', 'generate_lead', { form: 'c2c_playbook' });
+      msg.textContent = `Thanks, ${name.value.trim().split(' ')[0]}! Check your inbox for the playbook.`;
+      form.reset();
+    } catch {
+      msg.textContent = 'Something went wrong. Try again or book a strategy call.';
+    }
+  });
+</script>

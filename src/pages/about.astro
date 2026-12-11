@@ -1,0 +1,82 @@
+---
+import Photo from '../components/Photo.astro';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS } from '../config';
+import { organization, breadcrumbs, faqPage } from '../schema';
+
+const faqs = [
+  { q: 'Who do you work with?', a: 'Real estate agents and teams, first. Comment to Client is built for them. We also place VAs with mortgage lenders, escrow offices, and title companies.' },
+  { q: 'What do you offer?', a: 'Two things. Comment to Client, a managed service that turns your social comments into leads. And dedicated, full time virtual assistants: transaction coordinators, ISAs, executive assistants, and social media support.' },
+  { q: 'How do I get started?', a: 'Book a strategy call. We cover Comment to Client and VA placement on the same call. Not sure what you need? Take the quick assessment.' },
+];
+const schema = [
+  organization,
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Virtuleverage', url: 'https://virtuleverage.com/about/' },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]),
+  faqPage(faqs),
+];
+---
+<Base
+  title="About Virtuleverage | Leverage for Real Estate Agents"
+  description="Virtuleverage helps real estate agents capture more leads and hand off the busywork, with Comment to Client lead follow up and dedicated virtual assistants."
+  schema={schema}
+>
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">About</span></nav>
+    <span class="pill soft">About Virtuleverage</span>
+    <h1>We give agents leverage. <span class="accent">Time back, leads followed up.</span></h1>
+    <p class="hero-lede">Agents lose deals in two places: leads nobody follows up on, and hours lost to admin. We fix both.</p>
+  </div>
+</section>
+
+<!-- TODO: add founder story, photo, and year founded once TJ provides them. -->
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">What we do</span>
+      <h2>Two ways to build leverage.</h2>
+    </div>
+    <div class="grid-2">
+      <a class="role" href="/comment-to-client/"><Photo name="fireplace" ratio={16/9} decorative /><div class="role-body"><h3>Comment to Client</h3><p>Automations and a lead generation team turn your Instagram and Facebook comments into contacts in your CRM. Then we follow up.</p><span class="more">See Comment to Client →</span></div></a>
+      <a class="role" href="/services/"><Photo name="neutral" ratio={16/9} decorative /><div class="role-body"><h3>Dedicated virtual assistants</h3><p>Full time TCs, ISAs, executive assistants, and social media support. Vetted, trained on your systems, and managed by us.</p><span class="more">See all roles →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">How we work</span>
+      <h2>What you can count on.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="ico"><Icon name="home" /></div><h3>Real estate only</h3><p>We train for real estate workflows: escrow, MLS, CRMs, dialers, and listing marketing.</p></div>
+      <div class="card"><div class="ico"><Icon name="users" /></div><h3>Real people</h3><p>Automations do the repetitive work. People review conversations, follow up, and own the results.</p></div>
+      <div class="card"><div class="ico"><Icon name="bell" /></div><h3>Full visibility</h3><p>Daily reports from your VA. Weekly reports and Slack updates for Comment to Client.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="pill">FAQ</span><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      {faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
+  <div class="wrap">
+    <h2>Let’s find your leverage.</h2>
+    <div class="final-actions">
+      <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      <a class="btn btn-ghost" href="/contact/">Contact Us</a>
+    </div>
+  </div>
+</section>
+</Base>

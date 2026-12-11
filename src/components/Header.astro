@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV } from '../config';
+interface Props { cta: { href: string; label: string; short?: string } }
+const { cta } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="logo" href="/" aria-label="Virtuleverage home"><Logo height={30} /></a>
+    <nav class="nav" aria-label="Main">
+      <ul id="nav-list">
+        {NAV.map((n) => (
+          <li><a class="nl" href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn-dark btn-sm hdr-cta" href={cta.href} target="_blank" rel="noopener" data-cta="header" aria-label={`${cta.label} (opens in a new tab)`}>{cta.short ? (<><span class="lbl-long">{cta.label}</span><span class="lbl-short" aria-hidden="true">{cta.short}</span></>) : cta.label}</a>
+      <button class="menu-btn" type="button" aria-controls="nav-list" aria-expanded="false" aria-label="Open menu"><Icon name="menu" /></button>
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const l = document.getElementById('nav-list');
+  b?.addEventListener('click', () => {
+    const open = l?.classList.toggle('open') ?? false;
+    b.setAttribute('aria-expanded', String(open));
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

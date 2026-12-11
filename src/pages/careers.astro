@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, SITE } from '../config';
+import { organization, breadcrumbs } from '../schema';
+
+// APPLY_LINK: the live site's Apply buttons pointed to "#". Email until a real application form exists.
+const apply = `mailto:${CONTACT.email}?subject=${encodeURIComponent('VA application')}`;
+const roles = ['Transaction Coordinator', 'Inside Sales Agent', 'Executive Assistant', 'Administrative Assistant', 'Recruiting Assistant', 'Social Media and Marketing Assistant'];
+const skills = ['Clear written and spoken English', 'Time management and self discipline', 'Proactive problem solving', 'Attention to detail', 'Calm in fast moving work', 'Team collaboration'];
+const tools = ['CRMs such as HubSpot and Salesforce', 'Email and calendar management', 'Social media and content creation', 'Canva for basic design', 'Sales calls and lead generation', 'Data entry and organization'];
+const process = [
+  { t: 'Apply', d: 'Send your resume and the role you want.' },
+  { t: 'Interview', d: 'Meet our team and show your strengths.' },
+  { t: 'Skills test', d: 'Complete a short assessment.' },
+  { t: 'Client match', d: 'We match you with a client who fits your skills and goals.' },
+  { t: 'Onboarding', d: 'Start with full training and team support.' },
+];
+const schema = [organization, breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers/' }])];
+---
+<Base
+  title="Careers: Remote Virtual Assistant Jobs in Real Estate | Virtuleverage"
+  description="Work remotely as a virtual assistant for US real estate agents. Transaction coordinator, ISA, executive assistant, and social media roles. Apply today."
+  schema={schema}
+  headerCta={{ href: apply, label: 'Apply Now' }}
+>
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Careers</span></nav>
+    <span class="pill soft">Careers</span>
+    <h1>Work remotely. <span class="accent">Grow professionally.</span></h1>
+    <p class="hero-lede">Join our team of virtual assistants supporting real estate agents. Vetted clients, real training, and a team behind you.</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href={apply}>Apply Now</a>
+      <a class="btn btn-outline" href="#process">See the Process</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head"><span class="pill">Open roles</span><h2>Roles we hire for.</h2></div>
+    <ul class="incl">{roles.map((r) => <li><Icon name="check" />{r}</li>)}</ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="pill">What we look for</span><h2>Skills that set you apart.</h2></div>
+    <div class="grid-2">
+      <div class="card"><h3>Core skills</h3><ul class="ticks small">{skills.map((s) => <li><Icon name="check" />{s}</li>)}</ul></div>
+      <div class="card"><h3>Tools and technical skills</h3><ul class="ticks small">{tools.map((s) => <li><Icon name="check" />{s}</li>)}</ul></div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="ico"><Icon name="users" /></div><h3>A team behind you</h3><p>Supportive leadership and a team manager who has your back.</p></div>
+      <div class="card"><div class="ico"><Icon name="usercheck" /></div><h3>Vetted clients</h3><p>We work with respectful, serious real estate professionals.</p></div>
+      <div class="card"><div class="ico"><Icon name="trendup" /></div><h3>Room to grow</h3><p>Career support and training to move into bigger roles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="process">
+  <div class="wrap">
+    <div class="head"><span class="pill">Hiring process</span><h2>Five steps to your first client.</h2><p>We review applications within two business days.</p></div>
+    <ol class="steps">{process.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    <div class="center-cta"><a class="btn btn-dark" href={apply}>Apply Now</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="hero-for" style="text-align:center;margin:0 auto">Hiring a VA for your business? <a href="/services/">See our services.</a></p>
+  </div>
+</section>
+</Base>

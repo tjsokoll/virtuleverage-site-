@@ -1,0 +1,17 @@
+---
+// Official Virtuleverage horizontal lockup. "dark" variant is the white logo for dark backgrounds.
+interface Props { variant?: 'light' | 'dark'; height?: number }
+const { variant = 'light', height = 30 } = Astro.props;
+const width = Math.round(height * (579 / 96));
+---
+{variant === 'dark' ? (
+  <picture>
+    <source srcset="/images/logo-white.webp" type="image/webp" />
+    <img src="/images/logo-white.png" alt="Virtuleverage" width={width} height={height} />
+  </picture>
+) : (
+  <picture>
+    <source srcset="/images/logo.webp" type="image/webp" />
+    <img src="/images/logo.png" alt="Virtuleverage" width={width} height={height} />
+  </picture>
+)}

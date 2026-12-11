@@ -1,0 +1,135 @@
+---
+import Photo from '../components/Photo.astro';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { LINKS, SITE } from '../config';
+import { organization, breadcrumbs, faqPage, orgId } from '../schema';
+import { includes, steps, placementFaqs } from '../data/placement';
+import Proof from '../components/Proof.astro';
+import { verticals } from '../data/verticals';
+
+const roles = [
+  { href: '/transaction-coordinator/', photo: 'roleTc', title: 'Transaction Coordinator', icon: 'doc', body: 'Contract to close. Escrow, documents, deadlines, and every party kept on track.' },
+  { href: '/inside-sales-agent/', photo: 'roleIsa', title: 'Inside Sales Agent', icon: 'bolt', body: 'Prospecting calls, lead follow up, and appointment setting. Daily numbers in your inbox.' },
+  { href: '/executive-assistant/', photo: 'roleEa', title: 'Executive Assistant', icon: 'calcheck', body: 'Calendar, inbox, CRM, and listings. Admin support up to full operations.' },
+  { href: '/social-media-management/', photo: 'roleSocial', title: 'Social Media Management', icon: 'sparkle', body: 'Content calendar, daily posting, and engagement. Weekly reports.' },
+];
+
+const faqs = [
+  { q: 'Do you work outside of agent teams?', a: 'Yes. Most of our VAs work with agents and teams. We also place VAs with mortgage lenders, escrow offices, and title companies.' },
+  { q: 'Where should I start?', a: 'Most agents start with Comment to Client to capture the leads they already earn. Then they add a VA to handle the extra work.' },
+  ...placementFaqs,
+  { q: 'Can a VA recruit for my team?', a: 'Yes. A recruiting assistant calls agent prospects, books meetings on your calendar, tracks each recruit in your database, and runs your touch campaign until they are ready to talk.' },
+];
+
+const schema = [
+  organization,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Virtuleverage services for real estate agents',
+    itemListElement: [{ name: 'Comment to Client', href: '/comment-to-client/' }, ...roles.map((r) => ({ name: r.title, href: r.href }))].map((r, i) => ({
+      '@type': 'ListItem', position: i + 1, name: r.name, url: new URL(r.href, SITE.url).href,
+    })),
+  },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]),
+  faqPage(faqs),
+];
+---
+<Base
+  title="AI Supported Virtual Assistants for Real Estate Agents | Virtuleverage"
+  description="Dedicated, AI supported virtual assistants for real estate agents: transaction coordinators, ISAs, executive assistants, and social media. Also supporting mortgage, escrow, and title teams. Plus Comment to Client lead follow up."
+  schema={schema}
+  
+>
+
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Services</span></nav>
+    <span class="pill soft">AI supported VAs for real estate agents</span>
+    <h1>Hand off the busywork. <span class="accent">Keep every deal moving.</span></h1>
+    <p class="hero-lede">A dedicated VA takes the admin, the follow up, and the file work off your plate. Every VA we place comes with our automations built in. The routine work runs the same way every time. Your VA spends the time on your leads and clients.</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      <a class="btn btn-outline" href={LINKS.getStarted} target="_blank" rel="noopener">Take the Quick Assessment</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap-wide" style="max-width:1048px">
+    <a class="role feature" href="/comment-to-client/">
+      <Photo name="livingWindow" ratio={4/3} decorative />
+      <div class="role-body">
+      <span class="pill">Start here</span>
+      <h2>Comment to Client</h2>
+      <p>Comment to Client runs on the same model. Automations reply instantly. Our team follows up until the lead books. $1,500 covers your first three months, then $499 a month.</p>
+      <span class="more">See how it works →</span>
+      </div>
+    </a>
+    <div class="head" style="margin-top:72px">
+      <span class="pill">Dedicated VAs</span>
+      <h2>Add an AI supported assistant to your team.</h2>
+      <p>Pick the role that frees up the most of your time.</p>
+    </div>
+    <div class="roles roles-2">
+      {roles.map((r) => (
+        <a class="role" href={r.href}><Photo name={r.photo as any} ratio={16/9} sizes="(max-width:640px) 100vw, 50vw" decorative /><div class="role-body"><h3>{r.title}</h3><p>{r.body}</p><span class="more">Learn more →</span></div></a>
+      ))}
+    </div>
+    <p class="center-cta sub">Need a recruiting assistant or another role? <a href={LINKS.call} target="_blank" rel="noopener">Tell us on a call.</a></p>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Every placement includes</span>
+      <h2>We do the hiring. You get the help.</h2>
+    </div>
+    <Proof />
+    <ul class="incl" style="margin-top:56px">{includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+    <ol class="steps" style="margin-top:56px">
+      {steps.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="who-we-support">
+  <div class="wrap-wide" style="max-width:1048px">
+    <div class="head">
+      <span class="pill">Beyond the agent’s desk</span>
+      <h2>The same model works for lenders, escrow, and title.</h2>
+      <p>Agents are most of our clients. We also place VAs on the other desks a deal crosses.</p>
+    </div>
+    <div class="grid-3 verticals">
+      {verticals.filter((v) => v.title !== 'Agents and teams').map((v) => (
+        <div class="card"><div class="ico"><Icon name={v.icon as any} /></div><h3>{v.title}</h3><p class="v-lede">{v.lede}</p><ul class="ticks">{v.tasks.map((t) => <li><Icon name="check" />{t}</li>)}</ul></div>
+      ))}
+    </div>
+    <p class="center-cta sub">Work in real estate and don’t see your role? <a href={LINKS.call} target="_blank" rel="noopener">Tell us on a call.</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><span class="pill">FAQ</span><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      {faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
+  <div class="wrap">
+    <h2>Not sure which role you need?</h2>
+    <p class="lede">Take the quick assessment, or talk it through with our team.</p>
+    <div class="final-actions">
+      <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      <a class="btn btn-ghost" href={LINKS.getStarted} target="_blank" rel="noopener">Take the Assessment</a>
+    </div>
+  </div>
+</section>
+</Base>

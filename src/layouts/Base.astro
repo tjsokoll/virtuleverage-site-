@@ -1,0 +1,149 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, LINKS, CTA_LABEL, CTA_SHORT } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  headerCta?: { href: string; label: string; short?: string };
+}
+const {
+  title,
+  description,
+  ogImage = '/og/default.png',
+  schema = [],
+  noindex = false,
+  headerCta = { href: LINKS.call, label: CTA_LABEL, short: CTA_SHORT },
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogUrl = new URL(ogImage, SITE.url).href;
+const ga4 = SITE.ga4Id && !/X{6,}/.test(SITE.ga4Id) ? SITE.ga4Id : '';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#0B1B3F" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogUrl} />
+
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+  <!-- Meta Pixel -->
+  <script is:inline define:vars={{ pixelId: SITE.metaPixelId }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixelId);
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${SITE.metaPixelId}&ev=PageView&noscript=1`} /></noscript>
+
+  {ga4 && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+      <script is:inline define:vars={{ ga4 }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', ga4);
+      </script>
+    </>
+  )}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header cta={headerCta} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    // Calendly opens as an in page popup. Typeform clicks are tracked. Bookings fire Meta Schedule and GA4 events.
+    const w = window as any;
+    const CAL_JS = 'https://assets.calendly.com/assets/external/widget.js';
+    const CAL_CSS = 'https://assets.calendly.com/assets/external/widget.css';
+    let calLoading: Promise<void> | null = null;
+    function loadCalendly(): Promise<void> {
+      if (w.Calendly) return Promise.resolve();
+      if (calLoading) return calLoading;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = CAL_CSS;
+      document.head.appendChild(css);
+      calLoading = new Promise((resolve, reject) => {
+        const js = document.createElement('script');
+        js.src = CAL_JS; js.async = true;
+        js.onload = () => resolve();
+        js.onerror = () => reject(new Error('calendly'));
+        document.head.appendChild(js);
+      });
+      return calLoading;
+    }
+    // Warm the widget when a visitor shows intent, so the popup opens fast.
+    const warm = (e: Event) => {
+      if ((e.target as HTMLElement).closest?.('a[href*="calendly.com"]')) loadCalendly().catch(() => {});
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+      if (!a) return;
+      const href = a.href;
+      const label = a.textContent?.trim() ?? '';
+      if (href.includes('calendly.com')) {
+        w.fbq?.('trackCustom', 'BookCallClick', { label, page: location.pathname });
+        w.gtag?.('event', 'book_call_click', { link_text: label, page_path: location.pathname });
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let power users open a tab
+        e.preventDefault();
+        const url = `${href}${href.includes('?') ? '&' : '?'}utm_source=website&utm_content=${encodeURIComponent(location.pathname)}`;
+        loadCalendly()
+          .then(() => w.Calendly.initPopupWidget({ url }))
+          .catch(() => window.open(href, '_blank', 'noopener'));
+      } else if (href.includes('typeform.com')) {
+        w.fbq?.('trackCustom', 'GetStartedClick', { label, page: location.pathname });
+        w.gtag?.('event', 'get_started_click', { link_text: label, page_path: location.pathname });
+      }
+    });
+
+    // Calendly posts these messages from its iframe. A booked call fires Schedule.
+    window.addEventListener('message', (e) => {
+      if (e.origin !== 'https://calendly.com' || typeof e.data?.event !== 'string') return;
+      if (e.data.event === 'calendly.event_scheduled') {
+        w.fbq?.('track', 'Schedule', { page: location.pathname });
+        w.gtag?.('event', 'schedule_call', { page_path: location.pathname });
+      }
+    });
+  </script>
+</body>
+</html>

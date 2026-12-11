@@ -1,0 +1,157 @@
+---
+import Photo from './Photo.astro';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { LINKS, SITE } from '../config';
+import { organization, breadcrumbs, faqPage, orgId } from '../schema';
+import { includes, steps, placementFaqs } from '../data/placement';
+import Proof from './Proof.astro';
+
+interface Group { title: string; icon: string; items: string[] }
+interface Props {
+  path: string;
+  name: string;            // e.g. "Transaction Coordinator"
+  metaTitle: string;
+  metaDescription: string;
+  pill: string;
+  h1: string;
+  h1Accent: string;
+  lede: string;
+  whyTitle: string;
+  whyBody: string;
+  groups: Group[];
+  pairTitle: string;
+  pairBody: string;
+  faqs?: { q: string; a: string }[];
+  showIncludes?: boolean;
+  proof?: ('lorico' | 'wang')[];
+  photo?: import('../data/photos').PhotoKey;
+  automation?: string[];
+  finalTitle?: string;
+  finalLede?: string;
+}
+const p = Astro.props;
+const faqs = [...(p.faqs ?? []), ...(p.showIncludes === false ? [] : placementFaqs)];
+const schema = [
+  organization,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE.url}${p.path}#service`,
+    name: `AI supported ${p.name} for real estate`,
+    serviceType: p.name,
+    provider: { '@id': orgId },
+    areaServed: 'US',
+    audience: { '@type': 'BusinessAudience', name: 'Real estate agents, teams, mortgage lenders, escrow, and title companies' },
+    description: p.metaDescription,
+  },
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: p.name, path: p.path }]),
+  faqPage(faqs),
+];
+---
+<Base title={p.metaTitle} description={p.metaDescription} schema={schema}
+  >
+
+<section class="hero hero-narrow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span aria-current="page">{p.name}</span></nav>
+    <span class="pill soft">{p.pill}</span>
+    <h1>{p.h1} <span class="accent">{p.h1Accent}</span></h1>
+    <p class="hero-lede">{p.lede}</p>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      <a class="btn btn-outline" href={LINKS.getStarted} target="_blank" rel="noopener">Find Your Fit</a>
+    </div>
+  </div>
+</section>
+
+{p.photo && (
+  <section class="photo-band"><div class="wrap-wide"><Photo name={p.photo} ratio={21/8} sizes="100vw" eager /></div></section>
+)}
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">What they handle</span>
+      <h2>{p.whyTitle}</h2>
+      <p>{p.whyBody}</p>
+    </div>
+    <div class={p.groups.length === 3 ? 'grid-3' : 'grid-2'}>
+      {p.groups.map((g) => (
+        <div class="card">
+          <div class="ico"><Icon name={g.icon as any} /></div>
+          <h3>{g.title}</h3>
+          <ul class="ticks small">{g.items.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{p.automation && (
+  <section class="model">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">AI supported</span>
+        <h2>Real people. AI speed. Nothing falls through.</h2>
+        <p>We automate what we can, so the routine work runs the same way every time. Your {p.name.toLowerCase()} spends more time with your leads and clients. Our team keeps improving the automations.</p>
+      </div>
+      <ul class="incl">{p.automation.map((a) => <li><Icon name="check" />{a}</li>)}</ul>
+    </div>
+  </section>
+)}
+
+<slot name="extra" />
+
+{p.showIncludes !== false && (
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">Every placement includes</span>
+        <h2>We do the hiring. You get the help.</h2>
+      </div>
+      {p.proof && <Proof people={p.proof} />}
+      <ul class="incl">{includes.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+      <ol class="steps" style="margin-top:56px">
+        {steps.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+)}
+
+<section class={p.showIncludes !== false ? 'alt' : ''}>
+  <div class="wrap">
+    <div class="blue-banner">
+      <div>
+        <h3>Ready for your {p.name.toLowerCase()}?</h3>
+      </div>
+      <div>
+        <p>Book a strategy call. We map the role, find candidates who fit your systems, and handle the hiring. Free replacement if it’s not a fit.</p>
+        <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener" data-cta="role-mid" style="margin-top:18px">Book a Strategy Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class={p.showIncludes !== false ? '' : 'alt'}>
+  <div class="wrap">
+    <div class="head"><span class="pill">FAQ</span><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      {faqs.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+    </div>
+    <p class="cross-link"><strong>{p.pairTitle}</strong> {p.pairBody} <a href="/comment-to-client/">See Comment to Client →</a></p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final-bg" aria-hidden="true"><Photo name="poolHouse" ratio={16/9} sizes="100vw" decorative /></div>
+  <div class="wrap">
+    <h2>{p.finalTitle ?? `Put ${/^[aeiou]/i.test(p.name) ? "an" : "a"} ${p.name.toLowerCase()} on your team.`}</h2>
+    <p class="lede">{p.finalLede ?? 'Book a discovery call. We map the role and start the search.'}</p>
+    <div class="final-actions">
+      <a class="btn btn-dark" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
+      <a class="btn btn-ghost" href="/services/">See All Roles</a>
+    </div>
+  </div>
+</section>
+</Base>
