@@ -1,29 +1,26 @@
-// PLACEHOLDER_PHOTOS: free Unsplash images (Unsplash License), hotlinked from images.unsplash.com.
-// Swap for real listing photos from Virtuleverage clients when available. Interiors and exteriors show no people.
+// Site photography. All images are AI generated (Figma generate_image, file "Virtuleverage site images")
+// and self hosted in public/images/. People shown are not real clients, staff, or VAs.
+// Each entry: base name, native width (files: {base}-640.webp, {base}-{w}.webp, {base}-{w}.jpg).
 export const PHOTOS = {
-  villa: { id: '1613977257592-4871e5fcd7c4', alt: 'Modern white villa with a pool at dusk', credit: 'John Fornander' },
-  poolHouse: { id: '1512917774080-9991f1c4c750', alt: 'Modern home beside a pool under a clear sky', credit: 'Frames For Your Heart' },
-  facade: { id: '1580587771525-78b9dba3b914', alt: 'White modern house under a blue sky', credit: 'Ярослав Алексеенко' },
-  fireplace: { id: '1600210491892-03d54c0aaf87', alt: 'Bright living room with a white chair by a fireplace', credit: 'Collov Home Design' },
-  livingWindow: { id: '1583847268964-b28dc8f51f92', alt: 'Living room with a large window', credit: 'Minh Pham' },
-  marble: { id: '1598928506311-c55ded91a20c', alt: 'Living room with a marble fireplace and white sofas', credit: 'Lotus Design N Print' },
-  neutral: { id: '1618221195710-dd6b41faaea6', alt: 'Neutral white and wood living room', credit: 'Spacejoy' },
-  lounge: { id: '1560448204-e02f11c3d0e2', alt: 'Beige sofa and armchair in a calm room', credit: 'Francesca Tosolini' },
-  chaise: { id: '1564078516393-cf04bd966897', alt: 'Gray chaise beside a tall window', credit: 'Roberto Nickson' },
-  // Role cards: images of the work itself. People shown are stock models, never presented as clients or staff.
-  roleTc: { id: '1450101499163-c8848c66ca85', alt: 'Hand signing paperwork at a desk', credit: 'Scott Graham' },
-  roleIsa: { id: '1553775282-20af80779df7', alt: 'Headset resting beside a laptop', credit: 'Petr Macháček' },
-  roleEa: { id: '1683921055230-c3ba01e70131', alt: 'Tidy desk with a laptop and a notepad', credit: 'Fiona Murray-deGraaff' },
-  roleSocial: { id: '1774291757950-c2cb55f3fdb8', alt: 'Smartphone mounted on a gimbal for filming', credit: 'Gavin Phillips' },
-  // C2C hero (TJ request 2026-12-10). AI generated in Figma, self hosted. Not a real person or client.
-  realtorTour: { id: '', local: '/images/realtor-home-tour', alt: 'Real estate agent outside a modern home, filming a home tour on a phone gimbal', credit: 'AI generated' },
+  villa: { base: 'home-hero', w: 1024, alt: 'Real estate agent welcoming buyers at the door of a modern home at golden hour' },
+  fireplace: { base: 'c2c-phone', w: 1280, alt: 'Agent holding a phone full of new comments on a home listing post' },
+  neutral: { base: 'va-desk', w: 1280, alt: 'Virtual assistant on a call at a bright home office desk' },
+  poolHouse: { base: 'pool-dusk', w: 1536, alt: 'Modern home with a long pool at dusk' },
+  livingWindow: { base: 'tour-filming', w: 1280, alt: 'Agent filming a home tour on a phone gimbal in a bright living room' },
+  lounge: { base: 'band-closing', w: 1792, alt: 'Signed purchase agreement, pen, and new house keys on a marble kitchen island' },
+  facade: { base: 'band-isa', w: 1792, alt: 'Inside sales agent on a call booking an appointment' },
+  marble: { base: 'band-reel', w: 1792, alt: 'Agent recording a social media video in a staged living room' },
+  roleTc: { base: 'role-tc', w: 1024, alt: 'Transaction coordinator reviewing a tabbed purchase contract' },
+  roleIsa: { base: 'role-isa', w: 1024, alt: 'Inside sales agent on a headset call, taking notes' },
+  roleEa: { base: 'role-ea', w: 1024, alt: 'Executive assistant managing a calendar beside listing flyers' },
+  roleSocial: { base: 'role-social', w: 1024, alt: 'Social media manager filming a kitchen with a phone and ring light' },
+  realtorTour: { base: 'realtor-home-tour', w: 1024, alt: 'Real estate agent outside a modern home, filming a home tour on a phone gimbal' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
 
-export function photoUrl(key: PhotoKey, w: number, h?: number) {
+export function photoSrc(key: PhotoKey) {
   const p = PHOTOS[key];
-  const focus = 'crop' in p ? `&crop=${p.crop}` : '';
-  const crop = h ? `&h=${h}&fit=crop${focus}` : '';
-  return `https://images.unsplash.com/photo-${p.id}?auto=format&q=72&w=${w}${crop}`;
+  const b = `/images/${p.base}`;
+  return { jpg: `${b}-${p.w}.jpg`, srcset: `${b}-640.webp 640w, ${b}-${p.w}.webp ${p.w}w` };
 }

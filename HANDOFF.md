@@ -42,8 +42,8 @@ The Meta pixel ID (269399138729012) is hard coded in `src/config.ts`.
 - `src/data/` holds the content data:
   - `proof.ts` has the stats and quotes, all verified by the owner.
   - `placement.ts` has the placement inclusions, steps and FAQ.
-  - `verticals.ts` lists the segments the VAs serve: agents, mortgage, escrow and title.
-  - `photos.ts` maps every photo.
+  - `verticals.ts` lists the segments the VAs serve. Agents are the front door, and mortgage, escrow and title appear as secondary range on /services/ and in a homepage strip.
+  - `photos.ts` maps every photo to its self hosted files.
 - `src/schema.ts` has the JSON-LD helpers.
 - `src/styles/global.css` holds all styles. The "LUXURY LISTING THEME" layer near the end overrides the base.
 - `public/` holds the logos, favicons, OG images and self hosted photos.
@@ -62,9 +62,7 @@ There are 55 redirects plus wildcard rules for the old `/feed`, `/wp-json`, `/wp
 
 1. **Set the default branch:** in GitHub, change the repo's default branch to `main`.
 2. **Calendly:** every CTA goes to one event (`nica-virtuleverage/demo-comment-to-client`). Rename it "Strategy Call" and add a routing question (Comment to Client, VA, or both).
-3. **Photos:** most photos are free Unsplash images hotlinked through `src/data/photos.ts`.
-   - Replace them with real listing photos, or download and self host them under `public/images/`.
-   - The Comment to Client hero is already self hosted (`public/images/realtor-home-tour-*`). It is AI generated, so don't present it as a client.
+3. **Photos:** every photo is AI generated in Figma (file "Virtuleverage site images") and self hosted in `public/images/`. They are mapped in `src/data/photos.ts`. No real clients, staff or VAs appear in them, so never caption them as clients. Swap in real listing or team photos whenever you have them.
 4. **Privacy policy:** `src/pages/privacy.astro` is a starter policy (marked `LEGAL_REVIEW`). Counsel needs to review it.
 5. **Careers:** the Apply button is a mailto link (`APPLY_LINK` in `src/pages/careers.astro`). Swap in a real application form when one exists.
 6. **About page:** it has no founder story yet (TODO in `src/pages/about.astro`). The owner will supply the story, a photo and the year founded.
