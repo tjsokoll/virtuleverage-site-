@@ -28,7 +28,7 @@ const faqs = [
   { q: 'What is Comment to Client?', a: 'A managed service that turns Instagram and Facebook comments into leads. Automations reply instantly. Our team captures contact details, adds leads to your CRM, and follows up when conversations stall.' },
   { q: 'What does Comment to Client cost?', a: '$1,500 covers your first three months. After that, it is $499 a month. No minimum contract. Cancel with 30 days of notice.' },
   { q: 'Which VA roles do you place?', a: 'Transaction coordinators, inside sales agents, executive assistants, and social media managers. Every VA is full time and dedicated to you.' },
-  { q: 'Do you only work with agents?', a: 'No. Comment to Client is built for agents. Our VAs work across real estate: agents and teams, mortgage lenders, escrow offices, and title companies.' },
+  { q: 'Do you only work with agents?', a: 'Agents and teams are most of our clients, and Comment to Client is built for them. We also place VAs with mortgage lenders, escrow offices, and title companies.' },
   { q: 'Where should I start?', a: 'Most agents start with Comment to Client to capture the leads they already earn. Then they add a VA to work those leads and handle the deals that follow.' },
   { q: 'What if my VA is not a good fit?', a: 'We replace them at no cost. A dedicated account manager supports you and your VA the whole way.' },
 ];
@@ -82,7 +82,7 @@ const schema = [organization, website, faqPage(faqs)];
       <a class="path-card" href="/services/">
         <span class="path-k">AI supported VAs</span>
         <h2>Add an assistant who never drops the ball</h2>
-        <p>For agents, lenders, escrow, and title. A dedicated VA trained on your systems. Backed by our automations.</p>
+        <p>A dedicated TC, ISA, or executive assistant. Trained on your systems. Backed by our automations.</p>
         <span class="more">See VA Services →</span>
       </a>
     </div>
@@ -140,7 +140,7 @@ const schema = [organization, website, faqPage(faqs)];
             <li><Icon name="check" />More of your VA’s day spent on your leads and clients</li>
             <li><Icon name="check" />Daily reports and a team manager who keeps it on track</li>
           </ul>
-          <p class="price-line"><strong>For agents, mortgage, escrow, and title.</strong> Free replacement if it’s not a fit.</p>
+          <p class="price-line"><strong>Transaction coordinators, ISAs, executive assistants, and social media.</strong> Free replacement if it’s not a fit.</p>
           <a class="more" href="/services/">See every role →</a>
         </div>
       </article>
@@ -221,9 +221,9 @@ const schema = [organization, website, faqPage(faqs)];
       ))}
     </div>
     <div class="vert-strip">
-      <p class="vert-k">Our VAs work across real estate</p>
-      <ul>{verticals.map((v) => <li><Icon name={v.icon as any} />{v.title}</li>)}</ul>
-      <a class="more" href="/services/#who-we-support">See who we support →</a>
+      <p class="vert-k">We also place VAs with</p>
+      <ul>{verticals.filter((v) => v.title !== 'Agents and teams').map((v) => <li><Icon name={v.icon as any} />{v.title} teams</li>)}</ul>
+      <a class="more" href="/services/#who-we-support">See how →</a>
     </div>
   </div>
 </section>

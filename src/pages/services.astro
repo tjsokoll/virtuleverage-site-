@@ -16,8 +16,8 @@ const roles = [
 ];
 
 const faqs = [
-  { q: 'Who do your VAs work for?', a: 'Every part of a real estate deal. We place VAs with agents and teams, mortgage lenders, escrow offices, and title companies.' },
-  { q: 'Where should I start?', a: 'Agents usually start with Comment to Client to capture the leads they already earn, then add a VA. Lenders, escrow, and title teams usually start with a dedicated VA.' },
+  { q: 'Do you work outside of agent teams?', a: 'Yes. Most of our VAs work with agents and teams. We also place VAs with mortgage lenders, escrow offices, and title companies.' },
+  { q: 'Where should I start?', a: 'Most agents start with Comment to Client to capture the leads they already earn. Then they add a VA to handle the extra work.' },
   ...placementFaqs,
   { q: 'Can a VA recruit for my team?', a: 'Yes. A recruiting assistant calls agent prospects, books meetings on your calendar, tracks each recruit in your database, and runs your touch campaign until they are ready to talk.' },
 ];
@@ -27,7 +27,7 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Virtuleverage services for real estate professionals',
+    name: 'Virtuleverage services for real estate agents',
     itemListElement: [{ name: 'Comment to Client', href: '/comment-to-client/' }, ...roles.map((r) => ({ name: r.title, href: r.href }))].map((r, i) => ({
       '@type': 'ListItem', position: i + 1, name: r.name, url: new URL(r.href, SITE.url).href,
     })),
@@ -37,8 +37,8 @@ const schema = [
 ];
 ---
 <Base
-  title="AI Supported Virtual Assistants for Real Estate, Mortgage, Escrow and Title | Virtuleverage"
-  description="Dedicated, AI supported virtual assistants for real estate agents, mortgage lenders, escrow, and title. Transaction coordinators, ISAs, executive assistants, and social media. Plus Comment to Client lead follow up."
+  title="AI Supported Virtual Assistants for Real Estate Agents | Virtuleverage"
+  description="Dedicated, AI supported virtual assistants for real estate agents: transaction coordinators, ISAs, executive assistants, and social media. Also supporting mortgage, escrow, and title teams. Plus Comment to Client lead follow up."
   schema={schema}
   
 >
@@ -46,9 +46,9 @@ const schema = [
 <section class="hero hero-narrow">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Services</span></nav>
-    <span class="pill soft">AI supported VAs for all of real estate</span>
-    <h1>Real people. AI speed. <span class="accent">Nothing falls through.</span></h1>
-    <p class="hero-lede">Agents, lenders, escrow, and title. Every VA we place comes with our automations built in. The routine work runs the same way every time. Your VA spends the time on your leads and clients.</p>
+    <span class="pill soft">AI supported VAs for real estate agents</span>
+    <h1>Hand off the busywork. <span class="accent">Keep every deal moving.</span></h1>
+    <p class="hero-lede">A dedicated VA takes the admin, the follow up, and the file work off your plate. Every VA we place comes with our automations built in. The routine work runs the same way every time. Your VA spends the time on your leads and clients.</p>
     <div class="hero-actions">
       <a class="btn btn-lime" href={LINKS.call} target="_blank" rel="noopener">Book a Strategy Call</a>
       <a class="btn btn-outline" href={LINKS.getStarted} target="_blank" rel="noopener">Take the Quick Assessment</a>
@@ -82,23 +82,7 @@ const schema = [
 </section>
 
 
-<section id="who-we-support">
-  <div class="wrap-wide" style="max-width:1048px">
-    <div class="head">
-      <span class="pill">Who we support</span>
-      <h2>Every desk a deal crosses.</h2>
-      <p>Our VAs work across the real estate vertical. Same model everywhere: real people, automated routine work, nothing dropped.</p>
-    </div>
-    <div class="grid-2 verticals">
-      {verticals.map((v) => (
-        <div class="card"><div class="ico"><Icon name={v.icon as any} /></div><h3>{v.title}</h3><p class="v-lede">{v.lede}</p><ul class="ticks">{v.tasks.map((t) => <li><Icon name="check" />{t}</li>)}</ul></div>
-      ))}
-    </div>
-    <p class="center-cta sub">Work in real estate and don’t see your role? <a href={LINKS.call} target="_blank" rel="noopener">Tell us on a call.</a></p>
-  </div>
-</section>
-
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="head">
       <span class="pill">Every placement includes</span>
@@ -109,6 +93,22 @@ const schema = [
     <ol class="steps" style="margin-top:56px">
       {steps.map((s, i) => <li><span class="sn">Step {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
     </ol>
+  </div>
+</section>
+
+<section class="alt" id="who-we-support">
+  <div class="wrap-wide" style="max-width:1048px">
+    <div class="head">
+      <span class="pill">Beyond the agent’s desk</span>
+      <h2>The same model works for lenders, escrow, and title.</h2>
+      <p>Agents are most of our clients. We also place VAs on the other desks a deal crosses.</p>
+    </div>
+    <div class="grid-3 verticals">
+      {verticals.filter((v) => v.title !== 'Agents and teams').map((v) => (
+        <div class="card"><div class="ico"><Icon name={v.icon as any} /></div><h3>{v.title}</h3><p class="v-lede">{v.lede}</p><ul class="ticks">{v.tasks.map((t) => <li><Icon name="check" />{t}</li>)}</ul></div>
+      ))}
+    </div>
+    <p class="center-cta sub">Work in real estate and don’t see your role? <a href={LINKS.call} target="_blank" rel="noopener">Tell us on a call.</a></p>
   </div>
 </section>
 

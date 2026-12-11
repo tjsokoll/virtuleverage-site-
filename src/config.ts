@@ -5,7 +5,7 @@ export const CTA_SHORT = 'Book a Call';
 export const SITE = {
   name: 'Virtuleverage',
   url: 'https://virtuleverage.com',
-  tagline: 'Lead follow up for agents and AI supported VAs for all of real estate',
+  tagline: 'Lead follow up and AI supported virtual assistants for real estate agents',
   metaPixelId: '269399138729012',
   // Set PUBLIC_GA4_ID in Vercel. GA4 does not load while it is empty or the placeholder.
   ga4Id: import.meta.env.PUBLIC_GA4_ID ?? '',
